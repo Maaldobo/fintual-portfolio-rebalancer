@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T18:59:08Z",
+  "iterationCount": 1,
+  "systems": [
+    {
+      "id": "portfolio-planning",
+      "type": "domain",
+      "lifecycle": "Per calculation. A portfolio retains stock references across calls.",
+      "qualityScore": null,
+      "docFile": "portfolio-planning.md",
+      "primaryFiles": [
+        "src/example.ts",
+        "src/portfolio.ts",
+        "src/stock.ts",
+        "src/types.ts",
+        "src/collections.ts",
+        "src/decimal.ts",
+        "src/valuation.ts",
+        "src/rebalance.ts",
+        "examples/scenarios.ts",
+        "scripts/render-snapshots.ts"
+      ],
+      "sdks": [],
+      "hasTests": true,
+      "lastScanned": "2026-12-22",
+      "tests": [
+        "test/portfolio.test.ts",
+        "test/price-changes.test.ts",
+        "test/custom-configurations.test.ts",
+        "test/quote-sources.test.ts",
+        "test/decimal-isolation.test.ts",
+        "test/snapshot-labels.test.ts"
+      ]
+    },
+    {
+      "id": "target-removal",
+      "type": "configuration",
+      "lifecycle": "One draft per selection. Commit or cancel closes the draft.",
+      "qualityScore": null,
+      "docFile": "target-removal.md",
+      "primaryFiles": [
+        "src/removal.ts",
+        "src/removal-flow.ts",
+        "src/portfolio.ts",
+        "examples/remove-symbols.ts",
+        "examples/removal-snapshots.ts",
+        "web/allocation.mjs"
+      ],
+      "sdks": [],
+      "hasTests": true,
+      "lastScanned": "2026-12-22",
+      "tests": [
+        "test/removal.test.ts",
+        "test/quote-sources.test.ts",
+        "test/proportional-allocation.test.ts",
+        "test/workspace.test.ts"
+      ]
+    },
+    {
+      "id": "workspace",
+      "type": "local service",
+      "lifecycle": "Created at server startup. Reloads saved revisions and runs a shared timer until server close.",
+      "qualityScore": null,
+      "docFile": "workspace.md",
+      "primaryFiles": [
+        "web/server.ts",
+        "src/workspace-service.ts",
+        "src/web-service.ts",
+        "src/mock-market.ts",
+        "web/app.js",
+        "web/common.js"
+      ],
+      "sdks": [],
+      "hasTests": true,
+      "lastScanned": "2026-12-22",
+      "tests": [
+        "test/workspace.test.ts",
+        "test/web.test.ts",
+        "test/adjustment-regression.test.ts",
+        "test/quote-search.test.ts",
+        "test/presentation.test.ts"
+      ]
+    },
+    {
+      "id": "simulated-execution",
+      "type": "simulation",
+      "lifecycle": "Recomputed for each preview and confirmation. Saves one latest receipt per account.",
+      "qualityScore": null,
+      "docFile": "simulated-execution.md",
+      "primaryFiles": [
+        "src/simulated-execution.ts",
+        "src/workspace-service.ts",
+        "web/execution-ui.js",
+        "examples/execution-stress.ts",
+        "scripts/execution-stress.ts"
+      ],
+      "sdks": [],
+      "hasTests": true,
+      "lastScanned": "2026-12-22",
+      "tests": [
+        "test/execution.test.ts",
+        "test/execution-stress.test.ts"
+      ]
+    }
+  ],
+  "pending": [],
+  "notes": "Source and test paths are project-relative. Document filenames are relative to this registry. No quality score was measured. Open limitations are tracked in the documentation review."
+}

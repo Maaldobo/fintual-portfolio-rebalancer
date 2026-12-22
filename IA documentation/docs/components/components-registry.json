@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T18:59:08Z",
+    "generatedBy": "Documentation review",
+    "sourceRoot": "web",
+    "documentationRoot": "IA documentation/docs",
+    "summary": {
+      "total": 4,
+      "withDocs": 4,
+      "withTests": 4,
+      "byType": {
+        "screen": 4
+      },
+      "byLayer": {
+        "presentation": 4
+      }
+    },
+    "notes": "All paths are project-relative. A sourceHash is the first 12 hexadecimal characters of SHA-256 over the source bytes. Tests cover helpers and HTTP behavior indirectly. There are no direct automated browser tests in the suite. These are DOM factories, so React props, hooks and token metadata do not apply."
+  },
+  "entries": [
+    {
+      "name": "Home",
+      "type": "screen",
+      "layer": "presentation",
+      "path": "web/home-ui.js",
+      "docPath": "IA documentation/docs/components/screens/Home.md",
+      "hasDoc": true,
+      "lastScanned": "2026-12-22",
+      "sourceHash": "4d7a26262a14",
+      "sourceBytes": 808,
+      "hasTests": true,
+      "testCoverage": {
+        "direct": [],
+        "indirect": [
+          "test/presentation.test.ts",
+          "test/workspace.test.ts"
+        ]
+      },
+      "risks": [
+        "Card totals are formatted for display. Compare exact values before rounding."
+      ],
+      "imports": {
+        "local": [
+          "web/common.js"
+        ],
+        "external": []
+      },
+      "props": [],
+      "hooks": [],
+      "tokens": [],
+      "factory": "homeUI",
+      "parameters": [
+        "root",
+        "getState"
+      ]
+    },
+    {
+      "name": "Market",
+      "type": "screen",
+      "layer": "presentation",
+      "path": "web/market-ui.js",
+      "docPath": "IA documentation/docs/components/screens/Market.md",
+      "hasDoc": true,
+      "lastScanned": "2026-12-22",
+      "sourceHash": "531f7f313bd2",
+      "sourceBytes": 2121,
+      "hasTests": true,
+      "testCoverage": {
+        "direct": [],
+        "indirect": [
+          "test/workspace.test.ts"
+        ]
+      },
+      "risks": [
+        "A scheduled market update can supersede an edit."
+      ],
+      "imports": {
+        "local": [
+          "web/common.js"
+        ],
+        "external": []
+      },
+      "props": [],
+      "hooks": [],
+      "tokens": [],
+      "factory": "marketUI",
+      "parameters": [
+        "root",
+        "getState",
+        "accept",
+        "notify"
+      ]
+    },
+    {
+      "name": "PortfolioEditor",
+      "type": "screen",
+      "layer": "presentation",
+      "path": "web/portfolio-ui.js",
+      "docPath": "IA documentation/docs/components/screens/PortfolioEditor.md",
+      "hasDoc": true,
+      "lastScanned": "2026-12-22",
+      "sourceHash": "97d1da69a48b",
+      "sourceBytes": 15062,
+      "hasTests": true,
+      "testCoverage": {
+        "direct": [],
+        "indirect": [
+          "test/adjustment-regression.test.ts",
+          "test/presentation.test.ts",
+          "test/proportional-allocation.test.ts",
+          "test/quote-search.test.ts",
+          "test/workspace.test.ts",
+          "test/web.test.ts"
+        ]
+      },
+      "risks": [
+        "If a revision arrives during a failed save, reopen the editor and review again before retrying."
+      ],
+      "imports": {
+        "local": [
+          "web/presentation.mjs",
+          "web/common.js",
+          "web/allocation.mjs",
+          "web/reactivity.mjs",
+          "web/distribution.mjs",
+          "web/execution-ui.js",
+          "web/quote-search.mjs"
+        ],
+        "external": []
+      },
+      "props": [],
+      "hooks": [],
+      "tokens": [],
+      "factory": "portfolioUI",
+      "parameters": [
+        "root",
+        "getState",
+        "accept",
+        "notify"
+      ]
+    },
+    {
+      "name": "Execution",
+      "type": "screen",
+      "layer": "presentation",
+      "path": "web/execution-ui.js",
+      "docPath": "IA documentation/docs/components/screens/Execution.md",
+      "hasDoc": true,
+      "lastScanned": "2026-12-22",
+      "sourceHash": "269e23268fa8",
+      "sourceBytes": 5984,
+      "hasTests": true,
+      "testCoverage": {
+        "direct": [],
+        "indirect": [
+          "test/execution.test.ts",
+          "test/execution-stress.test.ts",
+          "test/web.test.ts"
+        ]
+      },
+      "risks": [
+        "A changed revision invalidates the proposed trades. Recompute and confirm again."
+      ],
+      "imports": {
+        "local": [
+          "web/common.js",
+          "web/reactivity.mjs"
+        ],
+        "external": []
+      },
+      "props": [],
+      "hooks": [],
+      "tokens": [],
+      "factory": "executionUI",
+      "parameters": [
+        "root",
+        "getState",
+        "accept",
+        "notify"
+      ]
+    }
+  ]
+}

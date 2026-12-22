@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "generatedAt": "2026-12-22T18:59:08Z",
+    "source": "v16 local TypeScript source, optional browser simulator and checked-in examples",
+    "notes": "All local paths are relative to the project root. Historical release checks describe their own versions."
+  },
+  "project": {
+    "name": "Portfolio rebalancer",
+    "stack": [
+      "Node.js >=24.12.0 <25",
+      "TypeScript 7.1.2",
+      "decimal.js 10.6.0",
+      "Browser DOM and ES modules",
+      "Local JSON snapshots"
+    ],
+    "conventions": {
+      "currency": "One synthetic currency per calculation",
+      "prices": "Caller supplies quotes through Stock.currentPrice. Shared market prices come from WorkspaceService.",
+      "amounts": "Use plain decimal strings. Keep monetary notionals separate from estimated shares.",
+      "state": "The planner returns instructions. Adjusting existing targets retains holdings. Confirmed simulated execution writes new quantities and cash.",
+      "storage": "Use one local server per data directory. One revision is shared across every portfolio."
+    }
+  },
+  "patterns": {
+    "good": [
+      {
+        "rule": "Capture a coherent quote for every symbol before planning or exporting.",
+        "source": "src/collections.ts",
+        "test": "test/quote-sources.test.ts"
+      },
+      {
+        "rule": "Keep the full precision of imported funding while validating new deposits separately.",
+        "source": "web/presentation.mjs",
+        "test": "test/adjustment-regression.test.ts"
+      },
+      {
+        "rule": "Recompute fills from server data and preserve rounding differences in cash.",
+        "source": "src/simulated-execution.ts",
+        "test": "test/execution.test.ts"
+      }
+    ],
+    "anti": [
+      {
+        "rule": "Do not treat removing a target as selling the holding.",
+        "source": "src/removal.ts"
+      },
+      {
+        "rule": "Do not compare portfolio totals across different market quotes to test conservation.",
+        "source": "test/execution-stress.test.ts"
+      },
+      {
+        "rule": "After a failed save, do not reuse an earlier confirmation without checking the latest revision.",
+        "source": "web/portfolio-ui.js"
+      }
+    ]
+  },
+  "officialBestPractices": {
+    "nodeTypes": {
+      "url": "https://nodejs.org/download/release/v24.15.0/docs/api/typescript.html#type-stripping",
+      "checked": "2026-12-22",
+      "version": "24.15.0",
+      "claim": "Running erasable TypeScript directly does not type-check it."
+    },
+    "nodeFiles": {
+      "url": "https://nodejs.org/download/release/v24.15.0/docs/api/fs.html#file-system-flags",
+      "checked": "2026-12-22",
+      "version": "24.15.0",
+      "claim": "Exclusive file creation with wx fails when the path already exists."
+    },
+    "decimal": {
+      "url": "https://mikemcl.github.io/decimal.js/#clone",
+      "source": "https://raw.githubusercontent.com/MikeMcl/decimal.js/v10.6.0/decimal.mjs",
+      "checked": "2026-12-22",
+      "version": "10.6.0",
+      "claim": "A cloned constructor can start from library defaults and accept explicit precision and rounding."
+    }
+  },
+  "architectureDocs": {
+    "systems": "IA system documentation/docs/systems/INDEX.md",
+    "systemsRegistry": "IA system documentation/docs/systems/systems-registry.json",
+    "screens": "IA documentation/docs/INDEX.md",
+    "screensRegistry": "IA documentation/docs/components/components-registry.json",
+    "verification": "docs/TEST_MATRIX.md",
+    "review": "docs/sessions/SESSION-2026-12-22-portfolio-documentation.md"
+  },
+  "components": [
+    {
+      "name": "Home",
+      "path": "web/home-ui.js",
+      "description": "Portfolio value, current weights and target comparison",
+      "docPath": "IA documentation/docs/components/screens/Home.md"
+    },
+    {
+      "name": "Market",
+      "path": "web/market-ui.js",
+      "description": "Simulated quotes and manual changes",
+      "docPath": "IA documentation/docs/components/screens/Market.md"
+    },
+    {
+      "name": "PortfolioEditor",
+      "path": "web/portfolio-ui.js",
+      "description": "Creation, target changes and redistribution",
+      "docPath": "IA documentation/docs/components/screens/PortfolioEditor.md"
+    },
+    {
+      "name": "Execution",
+      "path": "web/execution-ui.js",
+      "description": "Review and confirmation of synthetic fills",
+      "docPath": "IA documentation/docs/components/screens/Execution.md"
+    }
+  ]
+}
