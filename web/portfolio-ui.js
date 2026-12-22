@@ -36,9 +36,13 @@ export function portfolioUI(root,getState,accept,notify){
  }form.querySelector('#selected-empty').hidden=draft.selected.size>0;}
  function selected(){return getState().market.filter(q=>draft.selected.has(q.symbol)).map(q=>({symbol:q.symbol,percentage:draft.weights[q.symbol]??'0'}));}
  function removed(){return draft.original.filter(a=>!draft.selected.has(a.symbol));}
+ function currentProposal(){return proposal!==null&&proposal.revision===getState().revision;}
  function progress(){if(!draft)return;const progressBlock=form.querySelector('.distribution-progress'),progressSlot=form.querySelector(reviewing?'#review-progress':'#allocation-progress-slot');if(progressBlock.parentElement!==progressSlot)progressSlot.append(progressBlock);const p=allocationProgress(selected());form.querySelector('#assigned').textContent=p.assigned+'%';form.querySelector('#remaining').textContent=p.remaining+'%';form.querySelector('#excess').textContent=p.excess+'%';form.querySelector('#progress-bar').style.width=(p.invalid?0:Math.min(100,Number(p.assigned)))+'%';
  const missing=removed();form.querySelector('#removed-notice').hidden=!missing.length;form.querySelector('#released').textContent=missing.map(a=>`${a.symbol} ${a.percentage}%`).join(' + ');method.value=draft.redistribution??'';
- review.disabled=busy||!proposal||!p.valid;save.disabled=busy||!proposal||!p.valid||!confirm.checked;
+ const ready=!busy&&currentProposal()&&p.valid;
+ review.disabled=reviewing||!ready;
+ confirm.disabled=!reviewing||!ready;
+ save.disabled=confirm.disabled||!confirm.checked;
  balance.hidden=p.valid||selected().length===0||reviewing;let balanceReason='Ajustar a 100% según los porcentajes actuales.';let canBalance=true;try{proportionalAllocation(selected());}catch(error){canBalance=false;balanceReason=error.message;}balance.disabled=busy||!canBalance;balance.title=balanceReason;form.querySelector('#balance-help').textContent=balance.hidden?'':canBalance?'Ajusta los porcentajes actuales a 100% manteniendo su proporción.':balanceReason;
  for(const controls of rows.querySelectorAll('tr')){controls.querySelector('input[type=text]').disabled=reviewing||busy||draft.redistribution==='proportional';controls.querySelector('button').disabled=reviewing||busy;}
  search.disabled=reviewing||busy;for(const button of results.querySelectorAll('button'))button.disabled=reviewing||busy;
@@ -48,11 +52,26 @@ export function portfolioUI(root,getState,accept,notify){
  function body(){return{revision:getState().revision,...(draft.id?{id:draft.id}:{}),name:name.value.trim()||draft.generatedName||'',funds:funds.value.trim()||draft.generatedFunds||'',allocations:selected(),...(draft.redistribution?{redistribution:draft.redistribution==='current-proportional'?'manual':draft.redistribution}:{})};}
  function showPlan(){const box=form.querySelector('#preview-details');box.replaceChildren();if(!proposal)return;const p=proposal.portfolio;box.append(el('p',`${p.name} · Fondos iniciales ${money(p.initialFunds)} u.m. · Valor actual ${money(p.totalValue)} u.m. · Saldo ${p.cash} u.m.`));box.append(el('p','Objetivos: '+p.allocations.map(a=>`${a.symbol} ${a.percentage}%`).join(' · ')));const table=el('table');const head=el('tr');['Acción','Operación','Importe','Valor objetivo'].forEach(s=>head.append(el('th',s)));table.append(head);for(const trade of p.plan.trades){const row=el('tr');[trade.symbol,trade.side==='BUY'?'Comprar':'Vender',trade.notional,trade.targetValue].forEach(s=>row.append(el('td',s)));table.append(row);}if(!p.plan.trades.length)box.append(el('p','La distribución actual ya coincide con el objetivo.'));else{const scroll=el('div',undefined,'table-scroll');scroll.append(table);box.append(scroll);}}
  function invalidate(){latest.invalidate();clearTimeout(timer);proposal=null;setStage(reviewing?'allocation':stage);showPlan();progress();}
- function changed(){if(!draft||busy)return;invalidate();form.querySelector('#form-error').textContent='';form.querySelector('#form-status').textContent='';const p=allocationProgress(selected());if(removed().length&&!draft.redistribution){form.querySelector('#form-error').textContent='Elige cómo repartir el porcentaje liberado.';return;}
+ function changed(){
+  if(!draft)return;
+  // A poll can arrive before the pending save responds. Revoke approval immediately.
+  invalidate();
+  if(busy){
+   form.querySelector('#form-status').textContent='Los datos cambiaron. Esperando la respuesta del guardado…';
+   return;
+  }
+  form.querySelector('#form-error').textContent='';form.querySelector('#form-status').textContent='';const p=allocationProgress(selected());if(removed().length&&!draft.redistribution){form.querySelector('#form-error').textContent='Elige cómo repartir el porcentaje liberado.';return;}
  if(!p.valid && draft.redistribution!=='proportional'){form.querySelector('#form-status').textContent='Completa la distribución hasta 100% para revisar y guardar.';return;}
  if(!selected().length){form.querySelector('#form-error').textContent='Debe quedar al menos una acción.';return;}
  form.querySelector('#form-status').textContent='Calculando con las cotizaciones vigentes…';
- timer=setTimeout(()=>{const input=body();latest.run(()=>api('/api/workspace/preview',input),result=>{if(!draft)return;proposal=result;draft.generatedName=result.portfolio.name;draft.generatedFunds=result.portfolio.initialFunds;name.placeholder=`Se usará: ${draft.generatedName}`;funds.placeholder=`Se usarán: ${draft.generatedFunds}`;
+ timer=setTimeout(()=>{const input=body();latest.run(()=>api('/api/workspace/preview',input),result=>{if(!draft)return;
+ if(result.revision!==input.revision||result.revision!==getState().revision){
+  throw Error('Los datos cambiaron. Vuelve a revisar el portafolio.');
+ }
+ // Store exactly what the user will review, including server-generated defaults.
+ const {name:reviewedName,initialFunds,allocations}=result.portfolio;
+ proposal={...result,input:{...input,name:reviewedName,funds:initialFunds,allocations}};
+ draft.generatedName=result.portfolio.name;draft.generatedFunds=result.portfolio.initialFunds;name.placeholder=`Se usará: ${draft.generatedName}`;funds.placeholder=`Se usarán: ${draft.generatedFunds}`;
  if(draft.redistribution==='proportional'){for(const a of result.portfolio.allocations){draft.weights[a.symbol]=a.percentage;const field=rows.querySelector(`[data-row="${a.symbol}"] input[type=text]`);if(field)field.value=a.percentage;}}
  form.querySelector('#form-status').textContent='Distribución válida: 100%. Revisa antes de confirmar.';showPlan();progress();},error=>{proposal=null;form.querySelector('#form-error').textContent=error.message;form.querySelector('#form-status').textContent='No se guardaron cambios.';progress();});},160);
  }
@@ -70,8 +89,40 @@ export function portfolioUI(root,getState,accept,notify){
  };
  form.querySelector('#back-to-details').onclick=()=>{if(busy)return;setStage('details');progress();};
  form.querySelector('#back-to-edit').onclick=()=>{if(busy)return;setStage('allocation');progress();};
- review.onclick=()=>{if(busy||!proposal||!allocationProgress(selected()).valid)return;searchDebounce.cancel();setStage('review');progress();};
- save.onclick=async()=>{if(!reviewing||!proposal||!confirm.checked||busy)return;busy=true;progress();const input={...body(),confirmed:true};try{const next=await api('/api/workspace/save',input);latest.invalidate();clearTimeout(timer);draft=null;proposal=null;editing=false;form.hidden=true;activeFlow(root,null);accept(next);notify('Portafolio guardado en JSON. Las tarjetas reflejan la configuración vigente.');}catch(e){form.querySelector('#form-error').textContent=e.message;}finally{busy=false;if(draft)progress();}};
+ review.onclick=()=>{
+  if(busy||reviewing||!currentProposal()||!allocationProgress(selected()).valid)return;
+  searchDebounce.cancel();
+  form.querySelector('#form-error').textContent='';
+  setStage('review');
+  progress();
+ };
+ save.onclick=async()=>{
+  if(busy||!reviewing||!confirm.checked)return;
+  if(!currentProposal()){changed();return;}
+  const input={...proposal.input,confirmed:true};
+  busy=true;
+  progress();
+  let next;
+  try{
+   next=await api('/api/workspace/save',input);
+  }catch(error){
+   // Keep the draft, but require a fresh preview and explicit approval on every retry.
+   busy=false;
+   changed();
+   form.querySelector('#form-error').textContent=error.message+' Verifica la cartera antes de volver a confirmar.';
+   return;
+  }
+  busy=false;
+  latest.invalidate();
+  clearTimeout(timer);
+  draft=null;
+  proposal=null;
+  editing=false;
+  form.hidden=true;
+  activeFlow(root,null);
+  accept(next);
+  notify('Portafolio guardado en JSON. Las tarjetas reflejan la configuración vigente.');
+ };
  function render(){execution.render();const state=getState();const cards=root.querySelector('#portfolio-cards');cards.replaceChildren();root.querySelector('#portfolio-count').textContent=`${state.portfolios.length} ${state.portfolios.length===1?"activo":"activos"}`;
  for(const account of state.portfolios){const card=el('article',undefined,'portfolio-card');const header=el('div',undefined,'card-heading');header.append(el('h3',account.name));const edit=el('button','Ajustar');edit.onclick=()=>open(account.id);const actions=el('div',undefined,'buttons');const rebalance=el('button','Rebalancear simulado','primary');rebalance.onclick=()=>{if(draft)close();execution.open(account.id);};actions.append(edit,rebalance);header.append(actions);card.append(header,el('p',money(account.totalValue)+' u.m.','amount'),el('p',`Fondos iniciales ${money(account.initialFunds)} · Saldo ${account.cash} u.m.`,'small'));const chart=el('div');pie(chart,[...account.rows.map(p=>({symbol:p.symbol,value:p.value})),{symbol:'Saldo',value:account.cash}],state.market);card.append(el('h4','Distribución actual'),chart);const comparison=el('div',undefined,'target-comparison table-scroll');const table=el('table');table.setAttribute('aria-label',`Distribución actual y objetivo de ${account.name}`);const head=el('tr');['Acción','Cantidad','Actual','Objetivo'].forEach(label=>head.append(el('th',label)));table.append(head);for(const item of distributionRows(account)){const row=el('tr');[item.symbol,account.positions.find(p=>p.symbol===item.symbol)?.shares??'0',item.currentPercentage+'%',item.targetPercentage+'%'].forEach(value=>row.append(el('td',value)));table.append(row);}comparison.append(table);card.append(el('h4','Objetivo guardado'),comparison,el('p','Cambiar el objetivo no ejecuta compras ni ventas. Una tenencia con objetivo 0% permanece hasta ejecutar su venta.','small target-note'));cards.append(card);}
  if(draft){for(const quote of state.market){const cell=rows.querySelector(`[data-price="${quote.symbol}"]`);if(cell)cell.textContent=money(quote.price);}changed();}
