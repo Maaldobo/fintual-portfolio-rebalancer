@@ -109,7 +109,7 @@ For a standalone console example, run `npm run remove -- new-portfolio.json`. Ch
 
 [Portfolio editor](IA%20documentation/docs/components/screens/PortfolioEditor.md) · [Target removal](IA%20system%20documentation/docs/systems/target-removal.md) · [Execution example](IA%20system%20documentation/docs/systems/simulated-execution.md) · [Removal data](docs/snapshots/removal-custom.json)
 
-**After a failed save**, read the latest workspace and reopen the editor before retrying. An update during an in-flight save can leave an earlier confirmation selected. The [documentation review](docs/sessions/SESSION-2026-12-22-portfolio-documentation.md) records the reproduction conditions and API limitations.
+**After a failed save**, cancel the draft, check the latest workspace and reopen the editor before retrying. In a [two-tab browser check](docs/sessions/SESSION-2026-12-22-editor-retry.md), a price change during a delayed save left a previous confirmation selected. Retrying saved the targets against a newer revision without another preview. This issue remains open.
 
 ## AI assistance
 

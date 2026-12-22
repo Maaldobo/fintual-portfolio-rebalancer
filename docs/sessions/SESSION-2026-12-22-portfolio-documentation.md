@@ -2,6 +2,8 @@
 
 [Project overview](../../README.md) · [Systems](../../IA%20system%20documentation/docs/systems/INDEX.md) · [Screens](../../IA%20documentation/docs/INDEX.md) · [Change history](../../CHANGELOG.md)
 
+> **Follow-up, 2026-12-22.** The [two-tab browser check](SESSION-2026-12-22-editor-retry.md) confirmed the editor retry and a persisted write. The findings below record the earlier v16 assessment.
+
 ## Scope and decisions
 
 The review followed the v16 implementation from price input to a proposed trade and from user confirmation to a saved workspace. The starting tree matched all 93 entries in the v16.1-docs manifest. The delivery folder had no Git metadata, so branch, HEAD, index and staged changes were unavailable. File comparisons use the previous archive as the baseline.

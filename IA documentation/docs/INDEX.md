@@ -22,6 +22,8 @@ Run `npm run web` and open the loopback address printed in the terminal. The sim
 
 The [page markup](../../web/index.html) and [styles](../../web/style.css) define the controls. The [browser coordinator](../../web/app.js) passes state to each screen, accepts the result of a successful write and polls the workspace every five seconds. The [shared client](../../web/common.js) translates error responses into messages.
 
-The [allocation](../../web/allocation.mjs), [search](../../web/quote-search.mjs), [distribution](../../web/distribution.mjs) and [presentation](../../web/presentation.mjs) helpers handle editing and display. The [preview helper](../../web/reactivity.mjs) ignores outdated asynchronous results. The server owns trade calculations and file writes. If a save fails during a refresh, check the latest workspace and reopen the editor before retrying.
+The [allocation](../../web/allocation.mjs), [search](../../web/quote-search.mjs), [distribution](../../web/distribution.mjs) and [presentation](../../web/presentation.mjs) helpers handle editing and display. The [preview helper](../../web/reactivity.mjs) ignores outdated asynchronous results. The server owns trade calculations and file writes.
+
+**If a portfolio save fails during a refresh**, cancel the draft, check the latest portfolio and reopen the editor before retrying. A [two-tab browser check](../../docs/sessions/SESSION-2026-12-22-editor-retry.md) confirmed that the editor can retain approval of an outdated preview.
 
 See [the HTTP contract](../../IA%20system%20documentation/docs/systems/workspace.md) for request examples and [the review notes](../../docs/sessions/SESSION-2026-12-22-portfolio-documentation.md) for verification limits.
