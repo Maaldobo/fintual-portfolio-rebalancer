@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Snapshot recovery
+
+The simulator now validates historical funding and the last execution receipt on startup and before saving a workspace. It rejects duplicate revisions within either snapshot family and reports the filenames. The [recovery review](docs/sessions/SESSION-2026-12-22-snapshot-recovery.md) covers the storage changes and 18 new tests. All 189 tests passed.
+
+### Browser verification
+
+A [two-tab check](docs/sessions/SESSION-2026-12-22-editor-retry.md) reproduced a save with stale confirmation after a delayed request failed. Reopen the editor and review current values before retrying. The editor issue remains open.
+
+## v16.2-docs
+
 ### Docs
 
 The English guides follow the same four-stock account from target removal to execution. The example explains why NVDA stays in the holdings after its target disappears and where the rounding balance goes after a trade.

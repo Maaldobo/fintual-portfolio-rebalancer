@@ -1,8 +1,35 @@
-# Test matrix · v16
+# Test matrix · v17
 
-**All 171 automated tests passed in v16.** The ten new regression tests failed against v15.2 and passed after the fixes. The other 161 tests retain their original IDs.
+**All 189 automated tests passed in v17.** The 18 new cases cover JSON recovery. On the v16 baseline, 14 failed and four compatibility checks passed. The [recovery review](sessions/SESSION-2026-12-22-snapshot-recovery.md) records the comparison. The [browser retry](sessions/SESSION-2026-12-22-editor-retry.md) is a separate manual check.
 
 Run `npm run check` from the project root to check types and run the suite. Each row identifies one test by its name in the test runner. The four stress test names retain their original Spanish scenario titles. The [execution review](EXECUTION_STRESS_REVIEW.md) describes those scenarios in English.
+
+## v17 · Snapshot recovery
+
+| ID | Regression test | Source |
+| --- | --- | --- |
+| T172 | `restore rejects missing, negative, numeric or malformed historical funding` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T173 | `restore preserves zero and large sixteen-place historical funding after legacy import` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T174 | `restore rejects invalid workspace timing and account metadata` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T175 | `restore validates the previous price and name of every market quote` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T176 | `restore rejects malformed receipt timestamps and impossible source revisions` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T177 | `restore rejects empty receipts, duplicate fills and unsupported symbols or sides` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T178 | `restore rejects invalid fill quantities, prices and inexact monetary amounts` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T179 | `restore keeps a historical execution receipt after repricing and editing targets` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T180 | `a corrupt older workspace blocks restoration even when the latest revision is valid` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T181 | `restore rejects duplicate workspace revisions even below a later revision` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T182 | `duplicate legacy revisions block both the original service and workspace migration` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T183 | `legacy cash may be omitted but cannot be null or an invalid decimal` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T184 | `new account snapshots keep the positive eight-place deposit rule` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T185 | `duplicate internal revisions fail even when filenames have different numbers` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T186 | `revision gaps and the same revision in separate snapshot families are valid` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T187 | `startup identifies the invalid file without exposing its raw contents` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T188 | `restore rejects receipts implying negative prior holdings or cash` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+| T189 | `restore accepts a full exit even when later quotes have changed` | [storage-validation.test.ts](../test/storage-validation.test.ts) |
+
+## v16 · Quote handling, decimals and snapshot labels
+
+**All 171 automated tests passed in v16.** The ten new regression tests failed against v15.2 and passed after the fixes. The other 161 tests retain their original IDs.
 
 | ID | Regression test | Source |
 | --- | --- | --- |
@@ -21,7 +48,7 @@ T162 changes the host’s exponent limits before importing the portfolio module.
 
 ## Release history
 
-Each section below records the tests introduced in that release and the cumulative total at that time. Browser walkthroughs are separate from the automated counts. The [JSON inventory](TEST_INVENTORY.json) covers v13 through T153. This matrix covers T001–T171.
+Each section below records the tests introduced in that release and the cumulative total at that time. Browser walkthroughs are separate from the automated counts. The [JSON inventory](TEST_INVENTORY.json) covers v13 through T153. This matrix covers T001–T189.
 
 ---
 

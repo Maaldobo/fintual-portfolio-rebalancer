@@ -15,6 +15,6 @@ The [Software Engineer posting](https://jobs.lever.co/fintual/9c863695-5fdd-40f3
 
 ## Scope of the checks
 
-`npm run check` runs static type checking and 171 automated tests. The [ten regression tests added in v16](TEST_MATRIX.md) cover distinct quote sources, removal and persistence, decimal settings before import, and the labels used for unchanged positions.
+`npm run check` runs static type checking and 189 automated tests. The [18 storage cases added in v17](TEST_MATRIX.md) check historical funding, receipt consistency and recovery across both JSON formats. The [two-tab editor check](sessions/SESSION-2026-12-22-editor-retry.md) is separate from this count. The [ten regression tests added in v16](TEST_MATRIX.md) cover distinct quote sources, removal and persistence, decimal settings before import, and the labels used for unchanged positions.
 
 The mock market, local JSON storage, browser interface and confirmed simulated executions extend the assignment. The [execution scenarios](EXECUTION_STRESS_REVIEW.md) distinguish automated checks from browser observations. The included examples use synthetic inputs and assume fractional holdings in one currency.

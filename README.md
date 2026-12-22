@@ -16,7 +16,7 @@ npm run demo
 npm run check
 ```
 
-The demo runs [src/example.ts](src/example.ts) directly. [Node's built-in TypeScript support](https://nodejs.org/download/release/v24.15.0/docs/api/typescript.html#type-stripping) strips erasable types. Run `npm run typecheck` for the separate compiler check. The combined `npm run check` command checks TypeScript and runs **171 automated tests**. The core needs no server, API key or live price feed.
+The demo runs [src/example.ts](src/example.ts) directly. [Node's built-in TypeScript support](https://nodejs.org/download/release/v24.15.0/docs/api/typescript.html#type-stripping) strips erasable types. Run `npm run typecheck` for the separate compiler check. The combined `npm run check` command checks TypeScript and runs **189 automated tests**. The core needs no server, API key or live price feed.
 
 ## Example
 
@@ -103,7 +103,7 @@ Run `npm run web` and open the local URL printed by the server. The interface is
 - **Market.** Ten stocks share a mock market. Change an individual price by amount or percentage, simulate all prices at once or wait for the ten-minute update. All portfolio values use the same quotes.
 - **Create and adjust.** Enter a name and funds or review the generated defaults. Search by symbol or company name. The editor shows assigned, missing and excess percentages. **Balancear en proporción** scales the entered weights to 100% using largest remainders. Removing a target requires a redistribution choice. Saving an adjustment changes the targets and preserves the holdings.
 - **Rebalancear simulado.** Review quantities, cash and the resulting distribution before confirming. New quotes or edits invalidate a pending review. The server recomputes the trades, rounds final quantities down to eight decimals and keeps the residual in cash. A tiny cash label can disappear at 0.00% while the amount still counts toward the total. A second execution with no quantity changes cannot create another receipt.
-- **Storage.** The server writes a new JSON under `data/` before accepting a change. It checks matching snapshots on startup and restores the highest workspace revision. Invalid JSON or a failed validation check stops startup. [The storage guide](IA%20system%20documentation/docs/systems/workspace.md#persistence-and-recovery) lists the fields checked. Historical funding stays read-only at its original precision. Set `PORTFOLIO_DATA_DIR` to choose a separate data directory.
+- **Storage.** The server writes a new JSON under `data/` before accepting a change. It checks matching snapshots on startup and restores the highest workspace revision. Startup stops on invalid JSON, inconsistent funding or receipts, or a repeated internal revision within a file family. The [recovery review](docs/sessions/SESSION-2026-12-22-snapshot-recovery.md) explains how to inspect the files safely. [The storage guide](IA%20system%20documentation/docs/systems/workspace.md#persistence-and-recovery) lists the fields checked. Historical funding stays read-only at its original precision. Set `PORTFOLIO_DATA_DIR` to choose a separate data directory.
 
 For a standalone console example, run `npm run remove -- new-portfolio.json`. Choose a target to remove, redistribute the weight and confirm. The command creates a new file and refuses to overwrite an existing one. The CLI and the web workspace store separate configurations.
 
@@ -118,4 +118,4 @@ Mario defined the requirements and requested verification of the implementation.
 - [Collaboration record](docs/AI_COLLABORATION.md) describes decisions, responsibilities and checks.
 - [Edited development dialogue](docs/AI_CONVERSATION.md) contains selected exchanges in Spanish. Historical references to local files and screenshots are redacted and may be unavailable.
 
-Subsequent AI-assisted work covered quote handling, decimal isolation, snapshot labels and the English documentation. The [test matrix](docs/TEST_MATRIX.md) identifies the corresponding regression tests.
+Subsequent AI-assisted work covered quote handling, decimal isolation, snapshot labels, storage validation, the browser retry check and the English documentation. The [test matrix](docs/TEST_MATRIX.md) identifies the corresponding regression tests.

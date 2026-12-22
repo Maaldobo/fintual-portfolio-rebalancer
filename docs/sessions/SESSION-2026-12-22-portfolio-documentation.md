@@ -2,7 +2,7 @@
 
 [Project overview](../../README.md) · [Systems](../../IA%20system%20documentation/docs/systems/INDEX.md) · [Screens](../../IA%20documentation/docs/INDEX.md) · [Change history](../../CHANGELOG.md)
 
-> **Follow-up, 2026-12-22.** The [two-tab browser check](SESSION-2026-12-22-editor-retry.md) confirmed the editor retry and a persisted write. The findings below record the earlier v16 assessment.
+> **Follow-up, 2026-12-22.** The [two-tab browser check](SESSION-2026-12-22-editor-retry.md) confirmed the editor retry and a persisted write. The [recovery follow-up](SESSION-2026-12-22-snapshot-recovery.md) closed finding 3. Findings 1 and 2 remain open. The findings below record the earlier v16 assessment.
 
 ## Scope and decisions
 
@@ -18,7 +18,7 @@ The current guides use English, with exact Spanish controls where readers need t
 | Low | [WorkspaceService](../../src/workspace-service.ts) requires a redistribution value when dropping a target, but an unknown nonempty string reached the manual path in an isolated HTTP preview. Omitting the field returned HTTP 400. | The application supplies known options. A direct caller can accidentally submit an unknown method. Check an explicit allowlist in a future implementation and test both preview and save. |
 | Low | Startup checks the portfolio inputs and workspace structure but does not validate all funding and receipt metadata. See [storage behavior](../../IA%20system%20documentation/docs/systems/workspace.md#persistence-and-recovery). | Treat files as local application data. If imports from outside the simulator become a requirement, validate the full stored schema and define recovery behavior for duplicate revisions. |
 
-These findings remain open. Documentation changes do not alter the service or the browser.
+All three findings were open at the end of the v16 documentation review.
 
 ## Verification
 

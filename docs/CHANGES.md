@@ -2,6 +2,12 @@
 
 These notes describe each release at the time of its review. Earlier test totals, interface layouts and verification limits belong to their respective releases. The [README](../README.md) describes the current API. The [test matrix](TEST_MATRIX.md) also records the v4 removal cases and the intermediate releases covered by separate reviews.
 
+## v16 → v17
+
+- The [snapshot reader](../src/snapshot-store.ts) rejects malformed files and repeated revisions before startup can select a saved state. Legacy portfolios and workspaces have independent revision sequences.
+- The [workspace model](../src/workspace-model.ts) checks historical funding, reverses the latest recorded fills at execution prices to verify prior balances and preserves valid legacy precision.
+- [T172–T189](TEST_MATRIX.md) bring the suite to 189 tests. The [browser retry check](sessions/SESSION-2026-12-22-editor-retry.md) confirmed an open editor issue under controlled latency.
+
 ## v15.2 → v16
 
 - The [core](../src/collections.ts) retains each position’s and target’s quote source. If two sources disagree on the price of a symbol, planning, removal confirmation and export stop until the quotes match.

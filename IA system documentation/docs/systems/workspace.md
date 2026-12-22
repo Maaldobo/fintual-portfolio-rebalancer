@@ -89,7 +89,19 @@ The server checks the deadline every second and on workspace reads. A due tick s
 2. The workspace scans matching `workspace-<revision>-<uuid>.json` files, checks each and selects the highest revision stored **inside** the documents. With no workspace file, it initializes revision 0 from the legacy account. Subsequent legacy edits do not synchronize into a saved workspace.
 3. A confirmed change or market update validates the next state and writes a new file with exclusive creation before replacing the active in-memory state. A snapshot stores schema 1, revision, market, portfolios and the next deadline. Rows, plans and portfolio totals are derived at read time.
 
-Workspace validation checks the schema version, revision, simulation deadline, ten distinct market symbols, prices, unique account IDs and the inputs used to construct each portfolio. It does not fully validate metadata such as historical funding and receipt contents. Keep externally edited files separate from the active directory.
+The [snapshot reader](../../../src/snapshot-store.ts) validates **every matching file**, including older ones. The internal revision must be a safe integer starting at 1 for stored legacy portfolios or 0 for workspaces. Gaps are allowed. Two files in the same family cannot claim the same revision, even if the numbers in their filenames differ. The error identifies both files. A legacy portfolio and a workspace may share a revision.
+
+The [workspace validator](../../../src/workspace-model.ts) runs during recovery and before a new snapshot is written.
+
+| Field | Required checks |
+| --- | --- |
+| Header and market | Schema 1, a nonnegative safe integer deadline and ten distinct canonical stock symbols. Each quote needs a nonblank name and positive current and previous prices. |
+| Portfolios | At least one account, distinct nonblank IDs, nonblank names up to 80 characters, valid holdings and targets, and nonnegative cash with up to 12 integer and 16 fractional digits. A legacy portfolio file may omit cash, which defaults to zero. Explicit `null` is invalid. |
+| `initialFunds` | New accounts require a positive decimal string with up to 12 integer and eight fractional digits. For the imported `legacy` account, the starting value can be zero or use up to 26 integer and 16 fractional digits because it includes the combined value of ten positions and cash. Repricing leaves this value unchanged. |
+| `lastRebalance`, when present | The execution time and source revision must be nonnegative safe integers. The source precedes the saved revision. The receipt must contain at least one trade, with at most one `BUY` or `SELL` per market symbol. |
+| Each fill | Shares and price are positive decimal strings with up to 12 integer and eight fractional digits each. The recorded notional must equal their exact product, with up to 24 integer and 16 fractional digits. |
+
+The validator reverses the trades using their recorded prices. It subtracts purchased shares and restores the cash spent. It adds sold shares back and removes the proceeds. Reconstructed quantities and the resulting cash must fall within their allowed nonnegative ranges. A later change to market prices or target weights does not invalidate a receipt. These checks establish internal consistency only. They cannot authenticate a file or independently verify the original deposit.
 
 The write uses [Node's exclusive file flag](https://nodejs.org/download/release/v24.15.0/docs/api/fs.html#file-system-flags). It prevents overwriting that filename. A crash can still leave an incomplete file. There is no automatic pruning or cross-process locking. A long-running instance can accumulate many snapshots.
 
@@ -98,6 +110,7 @@ The write uses [Node's exclusive file flag](https://nodejs.org/download/release/
 | A save fails with HTTP 400 | Read the JSON error. On a revision mismatch, reload the workspace, reapply the draft and review it again. Recheck the saved state after an interrupted response. |
 | HTTP 403, 404, 413 or 415 | Check host and origin, exact method and path, the 16,384-character body limit and the exact JSON content type, respectively. |
 | Startup fails on a stored file | Stop the server. Preserve the original directory. In a copy, isolate the damaged file and verify the restored revision, balances and targets before using the copy. An older file with invalid JSON or failing a validation check can block loading a newer one. |
+| Two files claim the same revision | Keep both originals. Compare their contents with a trusted backup or confirmed activity in a separate copy. Resolve the conflict there and verify the restored balances before restarting. Filename order and modification time do not determine the winner. |
 | New quotes cannot be saved | Check the resulting price and the directory's write permissions. A failed automatic tick logs the error and leaves the existing deadline in place. |
 
-[Workspace tests](../../../test/workspace.test.ts) cover timing, shared quotes, funding, restart and stale drafts. [Legacy tests](../../../test/web.test.ts) check the separate save path. [Adjustment regressions](../../../test/adjustment-regression.test.ts) protect imported funding with more than eight fractional digits.
+[Recovery tests](../../../test/storage-validation.test.ts) cover both file families. The [recovery review](../../../docs/sessions/SESSION-2026-12-22-snapshot-recovery.md) includes precision and restart examples. [Workspace tests](../../../test/workspace.test.ts) cover timing, shared quotes, funding, restart and stale drafts. [Legacy tests](../../../test/web.test.ts) check the separate save path. [Adjustment regressions](../../../test/adjustment-regression.test.ts) protect imported funding with more than eight fractional digits.
