@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-22T18:59:08Z",
+    "generatedAt": "2026-12-22T19:55:02Z",
     "generatedBy": "Documentation review",
     "sourceRoot": "web",
     "documentationRoot": "IA documentation/docs",
@@ -15,7 +15,7 @@
         "presentation": 4
       }
     },
-    "notes": "All paths are project-relative. A sourceHash is the first 12 hexadecimal characters of SHA-256 over the source bytes. Tests cover helpers and HTTP behavior indirectly. There are no direct automated browser tests in the suite. These are DOM factories, so React props, hooks and token metadata do not apply."
+    "notes": "All paths are project-relative. A sourceHash is the first 12 hexadecimal characters of SHA-256 over the source bytes. The editor tests load the real screen with simulated controls. The separate two-tab walkthrough runs in a real browser. These are DOM factories, so React props, hooks and token metadata do not apply."
   },
   "entries": [
     {
@@ -99,22 +99,25 @@
       "docPath": "IA documentation/docs/components/screens/PortfolioEditor.md",
       "hasDoc": true,
       "lastScanned": "2026-12-22",
-      "sourceHash": "97d1da69a48b",
-      "sourceBytes": 15062,
+      "sourceHash": "bcc842b7fdf0",
+      "sourceBytes": 16239,
       "hasTests": true,
       "testCoverage": {
-        "direct": [],
+        "direct": [
+          "test/editor-retry.test.ts"
+        ],
         "indirect": [
           "test/adjustment-regression.test.ts",
           "test/presentation.test.ts",
           "test/proportional-allocation.test.ts",
           "test/quote-search.test.ts",
           "test/workspace.test.ts",
-          "test/web.test.ts"
+          "test/web.test.ts",
+          "test/redistribution-http.test.ts"
         ]
       },
       "risks": [
-        "If a revision arrives during a failed save, reopen the editor and review again before retrying."
+        "A lost response can follow a successful write. Check the saved portfolio before confirming a retry."
       ],
       "imports": {
         "local": [

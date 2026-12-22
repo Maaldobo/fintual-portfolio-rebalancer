@@ -1,10 +1,27 @@
-# Test matrix · v17
+# Test matrix · v18
 
-**All 189 automated tests passed in v17.** The 18 new cases cover JSON recovery. On the v16 baseline, 14 failed and four compatibility checks passed. The [recovery review](sessions/SESSION-2026-12-22-snapshot-recovery.md) records the comparison. The [browser retry](sessions/SESSION-2026-12-22-editor-retry.md) is a separate manual check.
+**All 199 automated tests passed in v18.** Seven of the ten new cases failed on v17. Three controls passed on both versions. The [verification notes](sessions/SESSION-2026-12-22-editor-and-redistribution.md) include a separate two-tab browser check.
 
 Run `npm run check` from the project root to check types and run the suite. Each row identifies one test by its name in the test runner. The four stress test names retain their original Spanish scenario titles. The [execution review](EXECUTION_STRESS_REVIEW.md) describes those scenarios in English.
 
+## v18 · Editor approval and redistribution
+
+| ID | Regression test | Source |
+| --- | --- | --- |
+| T190 | `a quote poll during a rejected save requires a new preview and approval before retry` | [editor-retry.test.ts](../test/editor-retry.test.ts) |
+| T191 | `a failed request also clears approval when the workspace revision stays the same` | [editor-retry.test.ts](../test/editor-retry.test.ts) |
+| T192 | `a stale reviewed revision cannot be upgraded at click time before rendering` | [editor-retry.test.ts](../test/editor-retry.test.ts) |
+| T193 | `a price change without a pending save returns the editor to allocation` | [editor-retry.test.ts](../test/editor-retry.test.ts) |
+| T194 | `creation submits the reviewed name and generated funds even if controls change silently` | [editor-retry.test.ts](../test/editor-retry.test.ts) |
+| T195 | `HTTP preview rejects missing or unknown redistribution on removal` | [redistribution-http.test.ts](../test/redistribution-http.test.ts) |
+| T196 | `HTTP save rejects missing or unknown redistribution without writing a snapshot` | [redistribution-http.test.ts](../test/redistribution-http.test.ts) |
+| T197 | `HTTP redistribution is optional without removal but must be valid if supplied` | [redistribution-http.test.ts](../test/redistribution-http.test.ts) |
+| T198 | `HTTP manual removal keeps the submitted weights through restart` | [redistribution-http.test.ts](../test/redistribution-http.test.ts) |
+| T199 | `HTTP proportional removal uses saved weights through restart` | [redistribution-http.test.ts](../test/redistribution-http.test.ts) |
+
 ## v17 · Snapshot recovery
+
+**All 189 automated tests passed in v17.** The 18 new cases cover JSON recovery. On the v16 baseline, 14 failed and four compatibility checks passed. The [recovery review](sessions/SESSION-2026-12-22-snapshot-recovery.md) records the comparison. The [browser retry](sessions/SESSION-2026-12-22-editor-retry.md) is a separate manual check.
 
 | ID | Regression test | Source |
 | --- | --- | --- |
@@ -48,7 +65,7 @@ T162 changes the host’s exponent limits before importing the portfolio module.
 
 ## Release history
 
-Each section below records the tests introduced in that release and the cumulative total at that time. Browser walkthroughs are separate from the automated counts. The [JSON inventory](TEST_INVENTORY.json) covers v13 through T153. This matrix covers T001–T189.
+Each section below records the tests introduced in that release and the cumulative total at that time. Browser walkthroughs are separate from the automated counts. The [JSON inventory](TEST_INVENTORY.json) covers v13 through T153. This matrix covers T001–T199.
 
 ---
 

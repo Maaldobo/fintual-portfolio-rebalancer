@@ -32,4 +32,4 @@ Two additional checks are outside the automated count.
 
 Stop the server and keep the original directory intact. Compare conflicting files in a copy against a trusted backup or the last confirmed activity. Verify the selected revision, balances, targets and receipt before resuming. A consistent snapshot cannot prove its own origin or reconstruct missing history. The simulator does not repair files or coordinate concurrent writers. Run one server per data directory.
 
-Finding 1 remains open after the [two-tab reproduction](SESSION-2026-12-22-editor-retry.md). Finding 2 also remains open. A direct API caller can still supply an unknown redistribution method and reach the manual branch.
+At the end of v17, the [two-tab retry](SESSION-2026-12-22-editor-retry.md) and the fallback to manual redistribution for an unknown method were still open. The [v18 verification](SESSION-2026-12-22-editor-and-redistribution.md) covers both fixes.

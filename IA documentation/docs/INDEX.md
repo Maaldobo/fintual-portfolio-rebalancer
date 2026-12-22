@@ -24,6 +24,6 @@ The [page markup](../../web/index.html) and [styles](../../web/style.css) define
 
 The [allocation](../../web/allocation.mjs), [search](../../web/quote-search.mjs), [distribution](../../web/distribution.mjs) and [presentation](../../web/presentation.mjs) helpers handle editing and display. The [preview helper](../../web/reactivity.mjs) ignores outdated asynchronous results. The server owns trade calculations and file writes.
 
-**If a portfolio save fails during a refresh**, cancel the draft, check the latest portfolio and reopen the editor before retrying. A [two-tab browser check](../../docs/sessions/SESSION-2026-12-22-editor-retry.md) confirmed that the editor can retain approval of an outdated preview.
+**If a portfolio save fails**, the editor keeps the draft and clears confirmation. Review the latest proposal and approve it again before retrying. The [two-tab verification](../../docs/sessions/SESSION-2026-12-22-editor-and-redistribution.md) covers a price change while a save was pending.
 
 See [the HTTP contract](../../IA%20system%20documentation/docs/systems/workspace.md) for request examples and [the review notes](../../docs/sessions/SESSION-2026-12-22-portfolio-documentation.md) for verification limits.

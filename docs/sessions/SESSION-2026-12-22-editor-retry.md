@@ -2,7 +2,9 @@
 
 [Screen guide](../../IA%20documentation/docs/INDEX.md) · [Portfolio editor](../../IA%20documentation/docs/components/screens/PortfolioEditor.md) · [Earlier documentation review](SESSION-2026-12-22-portfolio-documentation.md)
 
-**Finding 1 reproduced in a real browser. Medium priority, still open.** A user can retry a rejected save while viewing the old portfolio value. The retry submits the latest revision with the earlier confirmation. In this run it saved new target weights without a fresh review. The price change accounted for the entire increase in portfolio value. Saving the targets did not execute any trades.
+> **Closed in v18.** The [repeat browser check](SESSION-2026-12-22-editor-and-redistribution.md) verified fresh approval after a rejected save. The sections below describe the original failure on `43f6b9d`.
+
+**Finding 1 reproduced in a real browser. Medium priority.** A user could retry a rejected save while viewing the old portfolio value. The retry submitted the latest revision with the earlier confirmation. In this run it saved new target weights without a fresh review. The price change accounted for the entire increase in portfolio value. Saving the targets did not execute any trades.
 
 ## Test conditions
 

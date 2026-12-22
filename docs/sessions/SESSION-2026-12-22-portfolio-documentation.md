@@ -2,7 +2,7 @@
 
 [Project overview](../../README.md) · [Systems](../../IA%20system%20documentation/docs/systems/INDEX.md) · [Screens](../../IA%20documentation/docs/INDEX.md) · [Change history](../../CHANGELOG.md)
 
-> **Follow-up, 2026-12-22.** The [two-tab browser check](SESSION-2026-12-22-editor-retry.md) confirmed the editor retry and a persisted write. The [recovery follow-up](SESSION-2026-12-22-snapshot-recovery.md) closed finding 3. Findings 1 and 2 remain open. The findings below record the earlier v16 assessment.
+> **Follow-up, 2026-12-22.** The [two-tab browser check](SESSION-2026-12-22-editor-retry.md) confirmed the editor retry and a persisted write. The [recovery follow-up](SESSION-2026-12-22-snapshot-recovery.md) closed finding 3. The [v18 verification](SESSION-2026-12-22-editor-and-redistribution.md) closed findings 1 and 2. The findings below record the earlier v16 assessment.
 
 ## Scope and decisions
 

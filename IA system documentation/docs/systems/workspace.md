@@ -59,6 +59,8 @@ The workspace endpoints use [Draft and Account](../../../src/workspace-service.t
 
 ### Create or adjust
 
+The [editor](../../../web/portfolio-ui.js) binds confirmation to the reviewed values and revision. If a save fails or a newer revision arrives, obtain a fresh preview and ask for confirmation again. Direct clients must implement their own review step. The server can check the revision and `confirmed: true` but cannot verify what a client displayed. See the [verification notes](../../../docs/sessions/SESSION-2026-12-22-editor-and-redistribution.md).
+
 For a new portfolio, omit `id`. Use the revision from the last read. This body creates a preview when the workspace is still at revision 0.
 
 ```json
@@ -75,7 +77,7 @@ For a new portfolio, omit `id`. Use the revision from the last read. This body c
 
 At the seed prices of 200 and 400, the result holds three AAPL shares and one MSFT share. Creation rounds each final quantity down to eight places and keeps any remainder in cash. Empty name and funds produce defaults independently. For a direct client, copy the preview's `portfolio.name` and `portfolio.initialFunds` into `name` and `funds` when saving, then add `confirmed: true`. Leave out the preview ID for a new account. The server prepares the draft again, so blank inputs can generate different values.
 
-For an adjustment, include the existing account ID and the **complete** target list. Omit `funds` or send the unchanged original string. Adjusting preserves existing holdings and cash. If an old target is absent, choose `redistribution` explicitly. See [how the two policies differ](target-removal.md). A saved target of zero can coexist with a positive holding until [execution](simulated-execution.md).
+For an adjustment, include the existing account ID and the **complete** target list. Omit `funds` or send the unchanged original string. Adjusting preserves existing holdings and cash. If an old target is absent, supply `redistribution`. Both preview and save accept only `manual` or `proportional` whenever this field is present. An unsupported value returns HTTP 400 without writing a revision. See [how the two policies differ](target-removal.md). A saved target of zero can coexist with a positive holding until [execution](simulated-execution.md).
 
 ### Market timing and validation
 
@@ -107,7 +109,7 @@ The write uses [Node's exclusive file flag](https://nodejs.org/download/release/
 
 | Symptom | What to do |
 | --- | --- |
-| A save fails with HTTP 400 | Read the JSON error. On a revision mismatch, reload the workspace, reapply the draft and review it again. Recheck the saved state after an interrupted response. |
+| A save fails with HTTP 400 | Read the error and check the revision and redistribution method. For a stale revision, wait for the new preview or fetch the current state and preview the draft again. Review and confirm before submitting. If the response was interrupted, inspect the stored state first. |
 | HTTP 403, 404, 413 or 415 | Check host and origin, exact method and path, the 16,384-character body limit and the exact JSON content type, respectively. |
 | Startup fails on a stored file | Stop the server. Preserve the original directory. In a copy, isolate the damaged file and verify the restored revision, balances and targets before using the copy. An older file with invalid JSON or failing a validation check can block loading a newer one. |
 | Two files claim the same revision | Keep both originals. Compare their contents with a trusted backup or confirmed activity in a separate copy. Resolve the conflict there and verify the restored balances before restarting. Filename order and modification time do not determine the winner. |

@@ -16,7 +16,7 @@ npm run demo
 npm run check
 ```
 
-The demo runs [src/example.ts](src/example.ts) directly. [Node's built-in TypeScript support](https://nodejs.org/download/release/v24.15.0/docs/api/typescript.html#type-stripping) strips erasable types. Run `npm run typecheck` for the separate compiler check. The combined `npm run check` command checks TypeScript and runs **189 automated tests**. The core needs no server, API key or live price feed.
+The demo runs [src/example.ts](src/example.ts) directly. [Node's built-in TypeScript support](https://nodejs.org/download/release/v24.15.0/docs/api/typescript.html#type-stripping) strips erasable types. Run `npm run typecheck` for the separate compiler check. The combined `npm run check` command checks TypeScript and runs **199 automated tests**. The core needs no server, API key or live price feed.
 
 ## Example
 
@@ -101,7 +101,7 @@ node scripts/execution-stress.ts
 Run `npm run web` and open the local URL printed by the server. The interface is in Spanish. The simulator uses synthetic quotes and never contacts a broker.
 
 - **Market.** Ten stocks share a mock market. Change an individual price by amount or percentage, simulate all prices at once or wait for the ten-minute update. All portfolio values use the same quotes.
-- **Create and adjust.** Enter a name and funds or review the generated defaults. Search by symbol or company name. The editor shows assigned, missing and excess percentages. **Balancear en proporción** scales the entered weights to 100% using largest remainders. Removing a target requires a redistribution choice. Saving an adjustment changes the targets and preserves the holdings.
+- **Create and adjust.** Enter a name and funds or review the generated defaults. Search by symbol or company name. The editor shows assigned, missing and excess percentages. **Balancear en proporción** scales the entered weights to 100% using largest remainders. Removing a target requires a [redistribution choice](IA%20system%20documentation/docs/systems/target-removal.md). Saving an adjustment changes the targets and preserves the holdings.
 - **Rebalancear simulado.** Review quantities, cash and the resulting distribution before confirming. New quotes or edits invalidate a pending review. The server recomputes the trades, rounds final quantities down to eight decimals and keeps the residual in cash. A tiny cash label can disappear at 0.00% while the amount still counts toward the total. A second execution with no quantity changes cannot create another receipt.
 - **Storage.** The server writes a new JSON under `data/` before accepting a change. It checks matching snapshots on startup and restores the highest workspace revision. Startup stops on invalid JSON, inconsistent funding or receipts, or a repeated internal revision within a file family. The [recovery review](docs/sessions/SESSION-2026-12-22-snapshot-recovery.md) explains how to inspect the files safely. [The storage guide](IA%20system%20documentation/docs/systems/workspace.md#persistence-and-recovery) lists the fields checked. Historical funding stays read-only at its original precision. Set `PORTFOLIO_DATA_DIR` to choose a separate data directory.
 
@@ -109,7 +109,7 @@ For a standalone console example, run `npm run remove -- new-portfolio.json`. Ch
 
 [Portfolio editor](IA%20documentation/docs/components/screens/PortfolioEditor.md) · [Target removal](IA%20system%20documentation/docs/systems/target-removal.md) · [Execution example](IA%20system%20documentation/docs/systems/simulated-execution.md) · [Removal data](docs/snapshots/removal-custom.json)
 
-**After a failed save**, cancel the draft, check the latest workspace and reopen the editor before retrying. In a [two-tab browser check](docs/sessions/SESSION-2026-12-22-editor-retry.md), a price change during a delayed save left a previous confirmation selected. Retrying saved the targets against a newer revision without another preview. This issue remains open.
+**After a failed save**, the editor keeps your draft, returns to allocation and clears your approval. Check the latest saved state if the connection dropped. Select **Revisar portafolio**, verify the new value and targets, then confirm again. The [two-tab check](docs/sessions/SESSION-2026-12-22-editor-and-redistribution.md) verified that a price change from 200 to 400 prevented approval at 1,500 from carrying over to 2,100.
 
 ## AI assistance
 
@@ -118,4 +118,4 @@ Mario defined the requirements and requested verification of the implementation.
 - [Collaboration record](docs/AI_COLLABORATION.md) describes decisions, responsibilities and checks.
 - [Edited development dialogue](docs/AI_CONVERSATION.md) contains selected exchanges in Spanish. Historical references to local files and screenshots are redacted and may be unavailable.
 
-Subsequent AI-assisted work covered quote handling, decimal isolation, snapshot labels, storage validation, the browser retry check and the English documentation. The [test matrix](docs/TEST_MATRIX.md) identifies the corresponding regression tests.
+Subsequent AI-assisted work covered quote handling, decimal isolation, snapshot labels, storage validation, editor retries, redistribution checks and the English documentation. The [test matrix](docs/TEST_MATRIX.md) identifies the corresponding regression tests.

@@ -2,6 +2,12 @@
 
 These notes describe each release at the time of its review. Earlier test totals, interface layouts and verification limits belong to their respective releases. The [README](../README.md) describes the current API. The [test matrix](TEST_MATRIX.md) also records the v4 removal cases and the intermediate releases covered by separate reviews.
 
+## v17 → v18
+
+- The [editor](../web/portfolio-ui.js) submits the previewed revision and resolved values. A failure or revision change clears approval and preserves editable inputs.
+- The [workspace service](../src/workspace-service.ts) rejects invalid redistribution methods before preview or save. Removing a target still requires a choice.
+- [T190–T199](TEST_MATRIX.md) bring the automated suite to 199 tests. The [two-tab check](sessions/SESSION-2026-12-22-editor-and-redistribution.md) also verified the rejected save, refreshed preview, explicit approval and persisted targets in a real browser.
+
 ## v16 → v17
 
 - The [snapshot reader](../src/snapshot-store.ts) rejects malformed files and repeated revisions before startup can select a saved state. Legacy portfolios and workspaces have independent revision sequences.

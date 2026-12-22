@@ -25,11 +25,12 @@ If the timer changes a quote during this walkthrough, review the revised amounts
 - [Assignment checklist](../../../docs/ASSIGNMENT_CHECKLIST.md) separates the core requirements from simulator features.
 - [Planning scenarios](portfolio-planning.md#planning-scenarios) compare quantities and target weights across 13 fixtures. [Execution scenarios](../../../docs/EXECUTION_STRESS_REVIEW.md) track the stored results of four sequences of edits and fills.
 - [Documentation review](../../../docs/sessions/SESSION-2026-12-22-portfolio-documentation.md) lists the checks performed, limitations and historical evidence. [Project knowledge base](../../../docs/project-knowledge-base.json) maps design decisions to their sources.
-- [Snapshot recovery](../../../docs/sessions/SESSION-2026-12-22-snapshot-recovery.md) covers funding, receipt validation and duplicate revisions. The [browser retry check](../../../docs/sessions/SESSION-2026-12-22-editor-retry.md) records the remaining editor risk.
+- [Snapshot recovery](../../../docs/sessions/SESSION-2026-12-22-snapshot-recovery.md) covers funding, receipt validation and duplicate revisions. [Editor and redistribution checks](../../../docs/sessions/SESSION-2026-12-22-editor-and-redistribution.md) cover the revised save flow and accepted API inputs.
 
 ## Iteration log
 
 | Date | Application | Scope |
 | --- | --- | --- |
+| 2026-12-22 | v18 | Tied approval to one preview and validated redistribution methods on both workspace routes. |
 | 2026-12-22 | v17 | Validated both snapshot families and checked the editor retry in two browser tabs. |
 | 2026-12-22 | v16 | Traced the four systems from callers to storage, added runnable examples and distinguished planning from confirmed execution. |

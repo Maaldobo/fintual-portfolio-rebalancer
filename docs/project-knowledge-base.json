@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "version": "1.1.0",
-    "generatedAt": "2026-12-22T19:44:24Z",
-    "source": "v17 local TypeScript source, optional browser simulator and checked-in examples",
+    "version": "1.2.0",
+    "generatedAt": "2026-12-22T19:55:02Z",
+    "source": "v18 local TypeScript source, optional browser simulator and checked-in examples",
     "notes": "All local paths are relative to the project root. Historical release checks describe their own versions."
   },
   "project": {
@@ -43,6 +43,16 @@
         "rule": "Validate each snapshot before selecting the latest revision. Reverse recorded fills at execution prices to check prior holdings and cash.",
         "source": "src/workspace-model.ts",
         "test": "test/storage-validation.test.ts"
+      },
+      {
+        "rule": "Save the reviewed revision and resolved values. Require a new preview and approval after a failure or revision change.",
+        "source": "web/portfolio-ui.js",
+        "test": "test/editor-retry.test.ts"
+      },
+      {
+        "rule": "Validate the redistribution method at runtime on both preview and save.",
+        "source": "src/workspace-service.ts",
+        "test": "test/redistribution-http.test.ts"
       }
     ],
     "anti": [
@@ -55,7 +65,7 @@
         "source": "test/execution-stress.test.ts"
       },
       {
-        "rule": "After a failed save, do not reuse an earlier confirmation without checking the latest revision.",
+        "rule": "Do not replace a reviewed revision with the current revision when building a save request.",
         "source": "web/portfolio-ui.js"
       }
     ]
@@ -89,7 +99,8 @@
     "verification": "docs/TEST_MATRIX.md",
     "review": "docs/sessions/SESSION-2026-12-22-portfolio-documentation.md",
     "recoveryReview": "docs/sessions/SESSION-2026-12-22-snapshot-recovery.md",
-    "editorRetry": "docs/sessions/SESSION-2026-12-22-editor-retry.md"
+    "editorRetry": "docs/sessions/SESSION-2026-12-22-editor-retry.md",
+    "editorAndRedistribution": "docs/sessions/SESSION-2026-12-22-editor-and-redistribution.md"
   },
   "components": [
     {

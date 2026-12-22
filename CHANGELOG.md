@@ -2,13 +2,28 @@
 
 ## [Unreleased]
 
+### Fix
+
+- The editor clears approval after a failed save or revision change. It keeps the draft for a fresh review.
+- Preview and save reject unknown redistribution methods with HTTP 400. Both supported methods retain the existing holdings.
+
+### Files changed
+
+| Files | Change |
+| --- | --- |
+| [Editor](web/portfolio-ui.js) and [editor tests](test/editor-retry.test.ts) | Bound each save to its reviewed revision and resolved values. |
+| [Workspace service](src/workspace-service.ts) and [HTTP tests](test/redistribution-http.test.ts) | Checked the method before processing the draft and verified persistence after a restart. |
+| [Guides](README.md), [test matrix](docs/TEST_MATRIX.md) and [verification notes](docs/sessions/SESSION-2026-12-22-editor-and-redistribution.md) | Recorded 199 passing automated tests and the separate two-tab check. |
+
+## v17
+
 ### Snapshot recovery
 
 The simulator now validates historical funding and the last execution receipt on startup and before saving a workspace. It rejects duplicate revisions within either snapshot family and reports the filenames. The [recovery review](docs/sessions/SESSION-2026-12-22-snapshot-recovery.md) covers the storage changes and 18 new tests. All 189 tests passed.
 
 ### Browser verification
 
-A [two-tab check](docs/sessions/SESSION-2026-12-22-editor-retry.md) reproduced a save with stale confirmation after a delayed request failed. Reopen the editor and review current values before retrying. The editor issue remains open.
+A [two-tab check](docs/sessions/SESSION-2026-12-22-editor-retry.md) reproduced a save with stale confirmation after a delayed request failed. The issue was open at the end of v17.
 
 ## v16.2-docs
 
