@@ -1,8 +1,9 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { Portfolio, Stock } from "./portfolio.ts";
 import { D } from "./decimal.ts";
+import { isCounter, isRecord, latestSnapshot } from "./snapshot-store.ts";
 import type { Redistribution } from "./removal.ts";
 export interface Document { revision:number; cash?:string; positions:{symbol:string;shares:string;price:string}[];allocations:{symbol:string;percentage:string}[] }
 export interface Change { revision:number;removed:string[];policy:Redistribution;confirmed?:boolean }
@@ -16,13 +17,25 @@ export function encode(p:Portfolio,revision:number):Document {
  return {revision,...(cash==="0"?{}:{cash}),positions,allocations};
 }
 export function seed():Document{return {revision:0,positions:[{symbol:"AAPL",price:"200",shares:"3"},{symbol:"MSFT",price:"400",shares:"1"},{symbol:"NVDA",price:"100",shares:"2"},{symbol:"AMZN",price:"150",shares:"2"}],allocations:[{symbol:"AAPL",percentage:"25"},{symbol:"MSFT",percentage:"35"},{symbol:"NVDA",percentage:"15"},{symbol:"AMZN",percentage:"25"}]};}
+function validateDocument(value: unknown): asserts value is Document {
+  if (!isRecord(value) || !isCounter(value.revision) || value.revision < 1 ||
+      !Array.isArray(value.positions) || !Array.isArray(value.allocations) ||
+      (value.cash !== undefined && typeof value.cash !== "string")) {
+    throw Error("Invalid portfolio document");
+  }
+  decode({
+    revision: value.revision, positions: value.positions, allocations: value.allocations,
+    ...(value.cash === undefined ? {} : { cash: value.cash }),
+  });
+}
+
 export class WebService {
  #portfolio:Portfolio;#revision:number;#directory:string;#lastFile:string|null=null;
  constructor(directory:string){
   this.#directory=directory;mkdirSync(directory,{recursive:true});
-  const files=readdirSync(directory).filter(n=>/^portfolio-\d+-[0-9a-f-]+\.json$/.test(n));
-  let data=seed();
-  for(const file of files){const candidate=JSON.parse(readFileSync(join(directory,file),"utf8")) as Document;decode(candidate);if(!Number.isSafeInteger(candidate.revision)||candidate.revision<1)throw Error("Invalid stored revision");if(candidate.revision>data.revision){data=candidate;this.#lastFile=file;}}
+  const saved = latestSnapshot(directory, "portfolio", validateDocument);
+  const data = saved?.data ?? seed();
+  this.#lastFile = saved?.file ?? null;
   this.#portfolio=decode(data);this.#revision=data.revision;
  }
  state(){return this.#view(this.#portfolio);}
@@ -37,6 +50,7 @@ export class WebService {
  save(change:Change){
   if(change.confirmed!==true)throw Error("Confirma el guardado.");
   const {candidate}=this.#candidate(change);const next=this.#revision+1;const file=`portfolio-${next}-${randomUUID()}.json`;
+  if (!isCounter(next)) throw Error("Invalid stored revision");
   // Synchronous exclusive write succeeds before active state changes. No network orders.
   writeFileSync(join(this.#directory,file),JSON.stringify(encode(candidate,next),null,2)+"\n",{flag:"wx"});
   this.#portfolio=candidate;this.#revision=next;this.#lastFile=file;return this.state();

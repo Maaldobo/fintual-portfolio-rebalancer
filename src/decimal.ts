@@ -16,3 +16,10 @@ export function positivePrice(value: string): Decimal {
   if (price.isZero()) throw new Error("Price must be greater than zero");
   return price;
 }
+
+export function parseCash(value: string): Decimal {
+  if (typeof value !== "string" || !/^(?:0|[1-9]\d{0,11})(?:\.\d{1,16})?$/.test(value)) {
+    throw new Error("Invalid cash balance");
+  }
+  return new D(value);
+}

@@ -1,4 +1,4 @@
-import { D } from "./decimal.ts";
+import { D, parseCash } from "./decimal.ts";
 import { RemovalDraft } from "./removal.ts";
 import { prepareInputs, capturePrices } from "./collections.ts";
 import type { Collections } from "./collections.ts";
@@ -14,19 +14,15 @@ export class Portfolio {
   #inputs: Collections;
   #revision = 0;
   #cash = new D(0);
-  #parseCash(value: string) {
-    if(typeof value!=="string" || !/^(?:0|[1-9]\d{0,11})(?:\.\d{1,16})?$/.test(value)) throw new Error("Invalid cash balance");
-    return new D(value);
-  }
 
   constructor(stocks: readonly Position[], allocated: readonly Allocation[], cash = "0") {
     this.#inputs = prepareInputs(stocks, allocated);
-    this.#cash = this.#parseCash(cash);
+    this.#cash = parseCash(cash);
   }
 
   /** Replace all positions and targets together; invalid changes preserve the old configuration. */
   configure(stocks: readonly Position[], allocated: readonly Allocation[], cash?: string): void {
-    const nextCash = cash === undefined ? this.#cash : this.#parseCash(cash);
+    const nextCash = cash === undefined ? this.#cash : parseCash(cash);
     const nextInputs = prepareInputs(stocks, allocated);
     this.#inputs = nextInputs;
     this.#cash = nextCash;
