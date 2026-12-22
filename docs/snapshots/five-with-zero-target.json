@@ -1,0 +1,162 @@
+{
+  "id": "five-with-zero-target",
+  "title": "Cinco símbolos, uno con objetivo cero",
+  "explanation": "Se liquida EEE; sus ventas y las de AAA financian los nuevos importes de CCC y DDD. BBB ya está equilibrada.",
+  "baseline": {
+    "prices": {
+      "AAA": "10",
+      "BBB": "20",
+      "CCC": "25",
+      "DDD": "50",
+      "EEE": "100"
+    },
+    "shares": {
+      "AAA": "10",
+      "BBB": "5",
+      "CCC": "4",
+      "DDD": "2",
+      "EEE": "1"
+    },
+    "plan": {
+      "totalValue": "500",
+      "trades": [
+        {
+          "symbol": "AAA",
+          "side": "SELL",
+          "currentPrice": "10",
+          "currentValue": "100",
+          "targetValue": "50",
+          "notional": "50",
+          "estimatedShares": "5"
+        },
+        {
+          "symbol": "CCC",
+          "side": "BUY",
+          "currentPrice": "25",
+          "currentValue": "100",
+          "targetValue": "150",
+          "notional": "50",
+          "estimatedShares": "2"
+        },
+        {
+          "symbol": "DDD",
+          "side": "BUY",
+          "currentPrice": "50",
+          "currentValue": "100",
+          "targetValue": "200",
+          "notional": "100",
+          "estimatedShares": "2"
+        },
+        {
+          "symbol": "EEE",
+          "side": "SELL",
+          "currentPrice": "100",
+          "currentValue": "100",
+          "targetValue": "0",
+          "notional": "100",
+          "estimatedShares": "1"
+        }
+      ]
+    }
+  },
+  "latestPrices": {
+    "AAA": "10",
+    "BBB": "20",
+    "CCC": "25",
+    "DDD": "50",
+    "EEE": "100"
+  },
+  "positions": [
+    {
+      "symbol": "AAA",
+      "shares": "10",
+      "price": "10",
+      "targetPercentage": "10",
+      "currentValue": "100",
+      "currentPercentage": "20.000000",
+      "driftPercentagePoints": "10.000000",
+      "targetValue": "50"
+    },
+    {
+      "symbol": "BBB",
+      "shares": "5",
+      "price": "20",
+      "targetPercentage": "20",
+      "currentValue": "100",
+      "currentPercentage": "20.000000",
+      "driftPercentagePoints": "0.000000",
+      "targetValue": "100"
+    },
+    {
+      "symbol": "CCC",
+      "shares": "4",
+      "price": "25",
+      "targetPercentage": "30",
+      "currentValue": "100",
+      "currentPercentage": "20.000000",
+      "driftPercentagePoints": "-10.000000",
+      "targetValue": "150"
+    },
+    {
+      "symbol": "DDD",
+      "shares": "2",
+      "price": "50",
+      "targetPercentage": "40",
+      "currentValue": "100",
+      "currentPercentage": "20.000000",
+      "driftPercentagePoints": "-20.000000",
+      "targetValue": "200"
+    },
+    {
+      "symbol": "EEE",
+      "shares": "1",
+      "price": "100",
+      "targetPercentage": "0",
+      "currentValue": "100",
+      "currentPercentage": "20.000000",
+      "driftPercentagePoints": "20.000000",
+      "targetValue": "0"
+    }
+  ],
+  "plan": {
+    "totalValue": "500",
+    "trades": [
+      {
+        "symbol": "AAA",
+        "side": "SELL",
+        "currentPrice": "10",
+        "currentValue": "100",
+        "targetValue": "50",
+        "notional": "50",
+        "estimatedShares": "5"
+      },
+      {
+        "symbol": "CCC",
+        "side": "BUY",
+        "currentPrice": "25",
+        "currentValue": "100",
+        "targetValue": "150",
+        "notional": "50",
+        "estimatedShares": "2"
+      },
+      {
+        "symbol": "DDD",
+        "side": "BUY",
+        "currentPrice": "50",
+        "currentValue": "100",
+        "targetValue": "200",
+        "notional": "100",
+        "estimatedShares": "2"
+      },
+      {
+        "symbol": "EEE",
+        "side": "SELL",
+        "currentPrice": "100",
+        "currentValue": "100",
+        "targetValue": "0",
+        "notional": "100",
+        "estimatedShares": "1"
+      }
+    ]
+  }
+}

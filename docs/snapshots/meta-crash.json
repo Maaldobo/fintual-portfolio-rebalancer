@@ -1,0 +1,68 @@
+{
+  "id": "meta-crash",
+  "title": "META cae 99%",
+  "explanation": "El peso de META cae; el objetivo fijo exige comprar META y vender parte de AAPL.",
+  "baseline": {
+    "prices": {
+      "META": "100",
+      "AAPL": "100"
+    },
+    "shares": {
+      "META": "4",
+      "AAPL": "6"
+    },
+    "plan": {
+      "totalValue": "1000",
+      "trades": []
+    }
+  },
+  "latestPrices": {
+    "META": "1",
+    "AAPL": "100"
+  },
+  "positions": [
+    {
+      "symbol": "META",
+      "shares": "4",
+      "price": "1",
+      "targetPercentage": "40",
+      "currentValue": "4",
+      "currentPercentage": "0.662252",
+      "driftPercentagePoints": "-39.337748",
+      "targetValue": "241.6"
+    },
+    {
+      "symbol": "AAPL",
+      "shares": "6",
+      "price": "100",
+      "targetPercentage": "60",
+      "currentValue": "600",
+      "currentPercentage": "99.337748",
+      "driftPercentagePoints": "39.337748",
+      "targetValue": "362.4"
+    }
+  ],
+  "plan": {
+    "totalValue": "604",
+    "trades": [
+      {
+        "symbol": "AAPL",
+        "side": "SELL",
+        "currentPrice": "100",
+        "currentValue": "600",
+        "targetValue": "362.4",
+        "notional": "237.6",
+        "estimatedShares": "2.376"
+      },
+      {
+        "symbol": "META",
+        "side": "BUY",
+        "currentPrice": "1",
+        "currentValue": "4",
+        "targetValue": "241.6",
+        "notional": "237.6",
+        "estimatedShares": "237.6"
+      }
+    ]
+  }
+}

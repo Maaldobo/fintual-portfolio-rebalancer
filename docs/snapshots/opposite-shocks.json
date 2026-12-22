@@ -1,0 +1,68 @@
+{
+  "id": "opposite-shocks",
+  "title": "META +900%, AAPL -99%",
+  "explanation": "Los movimientos opuestos concentran casi todo el valor en META; se propone una venta grande de META.",
+  "baseline": {
+    "prices": {
+      "META": "100",
+      "AAPL": "100"
+    },
+    "shares": {
+      "META": "4",
+      "AAPL": "6"
+    },
+    "plan": {
+      "totalValue": "1000",
+      "trades": []
+    }
+  },
+  "latestPrices": {
+    "META": "1000",
+    "AAPL": "1"
+  },
+  "positions": [
+    {
+      "symbol": "META",
+      "shares": "4",
+      "price": "1000",
+      "targetPercentage": "40",
+      "currentValue": "4000",
+      "currentPercentage": "99.850225",
+      "driftPercentagePoints": "59.850225",
+      "targetValue": "1602.4"
+    },
+    {
+      "symbol": "AAPL",
+      "shares": "6",
+      "price": "1",
+      "targetPercentage": "60",
+      "currentValue": "6",
+      "currentPercentage": "0.149775",
+      "driftPercentagePoints": "-59.850225",
+      "targetValue": "2403.6"
+    }
+  ],
+  "plan": {
+    "totalValue": "4006",
+    "trades": [
+      {
+        "symbol": "AAPL",
+        "side": "BUY",
+        "currentPrice": "1",
+        "currentValue": "6",
+        "targetValue": "2403.6",
+        "notional": "2397.6",
+        "estimatedShares": "2397.6"
+      },
+      {
+        "symbol": "META",
+        "side": "SELL",
+        "currentPrice": "1000",
+        "currentValue": "4000",
+        "targetValue": "1602.4",
+        "notional": "2397.6",
+        "estimatedShares": "2.3976"
+      }
+    ]
+  }
+}

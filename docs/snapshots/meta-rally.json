@@ -1,0 +1,68 @@
+{
+  "id": "meta-rally",
+  "title": "META sube 900%",
+  "explanation": "META pasa a valer diez veces más; se vende su excedente y se compra AAPL.",
+  "baseline": {
+    "prices": {
+      "META": "100",
+      "AAPL": "100"
+    },
+    "shares": {
+      "META": "4",
+      "AAPL": "6"
+    },
+    "plan": {
+      "totalValue": "1000",
+      "trades": []
+    }
+  },
+  "latestPrices": {
+    "META": "1000",
+    "AAPL": "100"
+  },
+  "positions": [
+    {
+      "symbol": "META",
+      "shares": "4",
+      "price": "1000",
+      "targetPercentage": "40",
+      "currentValue": "4000",
+      "currentPercentage": "86.956522",
+      "driftPercentagePoints": "46.956522",
+      "targetValue": "1840"
+    },
+    {
+      "symbol": "AAPL",
+      "shares": "6",
+      "price": "100",
+      "targetPercentage": "60",
+      "currentValue": "600",
+      "currentPercentage": "13.043478",
+      "driftPercentagePoints": "-46.956522",
+      "targetValue": "2760"
+    }
+  ],
+  "plan": {
+    "totalValue": "4600",
+    "trades": [
+      {
+        "symbol": "AAPL",
+        "side": "BUY",
+        "currentPrice": "100",
+        "currentValue": "600",
+        "targetValue": "2760",
+        "notional": "2160",
+        "estimatedShares": "21.6"
+      },
+      {
+        "symbol": "META",
+        "side": "SELL",
+        "currentPrice": "1000",
+        "currentValue": "4000",
+        "targetValue": "1840",
+        "notional": "2160",
+        "estimatedShares": "2.16"
+      }
+    ]
+  }
+}

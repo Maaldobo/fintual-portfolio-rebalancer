@@ -1,0 +1,68 @@
+{
+  "id": "near-zero",
+  "title": "META casi a cero",
+  "explanation": "El precio mínimo admitido produce una cantidad teórica muy grande de META; el importe sigue limitado por el capital. No se simula liquidez real.",
+  "baseline": {
+    "prices": {
+      "META": "100",
+      "AAPL": "100"
+    },
+    "shares": {
+      "META": "4",
+      "AAPL": "6"
+    },
+    "plan": {
+      "totalValue": "1000",
+      "trades": []
+    }
+  },
+  "latestPrices": {
+    "META": "0.00000001",
+    "AAPL": "100"
+  },
+  "positions": [
+    {
+      "symbol": "META",
+      "shares": "4",
+      "price": "0.00000001",
+      "targetPercentage": "40",
+      "currentValue": "0.00000004",
+      "currentPercentage": "0.000000",
+      "driftPercentagePoints": "-40.000000",
+      "targetValue": "240.000000016"
+    },
+    {
+      "symbol": "AAPL",
+      "shares": "6",
+      "price": "100",
+      "targetPercentage": "60",
+      "currentValue": "600",
+      "currentPercentage": "100.000000",
+      "driftPercentagePoints": "40.000000",
+      "targetValue": "360.000000024"
+    }
+  ],
+  "plan": {
+    "totalValue": "600.00000004",
+    "trades": [
+      {
+        "symbol": "AAPL",
+        "side": "SELL",
+        "currentPrice": "100",
+        "currentValue": "600",
+        "targetValue": "360.000000024",
+        "notional": "239.999999976",
+        "estimatedShares": "2.39999999976"
+      },
+      {
+        "symbol": "META",
+        "side": "BUY",
+        "currentPrice": "0.00000001",
+        "currentValue": "0.00000004",
+        "targetValue": "240.000000016",
+        "notional": "239.999999976",
+        "estimatedShares": "23999999997.6"
+      }
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "id": "eight-custom",
+  "title": "Ocho símbolos con cantidades distintas",
+  "explanation": "Cada símbolo tiene una cantidad diferente. La distribución 5/10/15/20/5/10/15/20 se recibe como datos y suma 100.",
+  "baseline": {
+    "prices": {
+      "STK1": "10",
+      "STK2": "10",
+      "STK3": "10",
+      "STK4": "10",
+      "STK5": "10",
+      "STK6": "10",
+      "STK7": "10",
+      "STK8": "10"
+    },
+    "shares": {
+      "STK1": "1",
+      "STK2": "2",
+      "STK3": "3",
+      "STK4": "4",
+      "STK5": "5",
+      "STK6": "6",
+      "STK7": "7",
+      "STK8": "8"
+    },
+    "plan": {
+      "totalValue": "360",
+      "trades": [
+        {
+          "symbol": "STK1",
+          "side": "BUY",
+          "currentPrice": "10",
+          "currentValue": "10",
+          "targetValue": "18",
+          "notional": "8",
+          "estimatedShares": "0.8"
+        },
+        {
+          "symbol": "STK2",
+          "side": "BUY",
+          "currentPrice": "10",
+          "currentValue": "20",
+          "targetValue": "36",
+          "notional": "16",
+          "estimatedShares": "1.6"
+        },
+        {
+          "symbol": "STK3",
+          "side": "BUY",
+          "currentPrice": "10",
+          "currentValue": "30",
+          "targetValue": "54",
+          "notional": "24",
+          "estimatedShares": "2.4"
+        },
+        {
+          "symbol": "STK4",
+          "side": "BUY",
+          "currentPrice": "10",
+          "currentValue": "40",
+          "targetValue": "72",
+          "notional": "32",
+          "estimatedShares": "3.2"
+        },
+        {
+          "symbol": "STK5",
+          "side": "SELL",
+          "currentPrice": "10",
+          "currentValue": "50",
+          "targetValue": "18",
+          "notional": "32",
+          "estimatedShares": "3.2"
+        },
+        {
+          "symbol": "STK6",
+          "side": "SELL",
+          "currentPrice": "10",
+          "currentValue": "60",
+          "targetValue": "36",
+          "notional": "24",
+          "estimatedShares": "2.4"
+        },
+        {
+          "symbol": "STK7",
+          "side": "SELL",
+          "currentPrice": "10",
+          "currentValue": "70",
+          "targetValue": "54",
+          "notional": "16",
+          "estimatedShares": "1.6"
+        },
+        {
+          "symbol": "STK8",
+          "side": "SELL",
+          "currentPrice": "10",
+          "currentValue": "80",
+          "targetValue": "72",
+          "notional": "8",
+          "estimatedShares": "0.8"
+        }
+      ]
+    }
+  },
+  "latestPrices": {
+    "STK1": "10",
+    "STK2": "10",
+    "STK3": "10",
+    "STK4": "10",
+    "STK5": "10",
+    "STK6": "10",
+    "STK7": "10",
+    "STK8": "10"
+  },
+  "positions": [
+    {
+      "symbol": "STK1",
+      "shares": "1",
+      "price": "10",
+      "targetPercentage": "5",
+      "currentValue": "10",
+      "currentPercentage": "2.777778",
+      "driftPercentagePoints": "-2.222222",
+      "targetValue": "18"
+    },
+    {
+      "symbol": "STK2",
+      "shares": "2",
+      "price": "10",
+      "targetPercentage": "10",
+      "currentValue": "20",
+      "currentPercentage": "5.555556",
+      "driftPercentagePoints": "-4.444444",
+      "targetValue": "36"
+    },
+    {
+      "symbol": "STK3",
+      "shares": "3",
+      "price": "10",
+      "targetPercentage": "15",
+      "currentValue": "30",
+      "currentPercentage": "8.333333",
+      "driftPercentagePoints": "-6.666667",
+      "targetValue": "54"
+    },
+    {
+      "symbol": "STK4",
+      "shares": "4",
+      "price": "10",
+      "targetPercentage": "20",
+      "currentValue": "40",
+      "currentPercentage": "11.111111",
+      "driftPercentagePoints": "-8.888889",
+      "targetValue": "72"
+    },
+    {
+      "symbol": "STK5",
+      "shares": "5",
+      "price": "10",
+      "targetPercentage": "5",
+      "currentValue": "50",
+      "currentPercentage": "13.888889",
+      "driftPercentagePoints": "8.888889",
+      "targetValue": "18"
+    },
+    {
+      "symbol": "STK6",
+      "shares": "6",
+      "price": "10",
+      "targetPercentage": "10",
+      "currentValue": "60",
+      "currentPercentage": "16.666667",
+      "driftPercentagePoints": "6.666667",
+      "targetValue": "36"
+    },
+    {
+      "symbol": "STK7",
+      "shares": "7",
+      "price": "10",
+      "targetPercentage": "15",
+      "currentValue": "70",
+      "currentPercentage": "19.444444",
+      "driftPercentagePoints": "4.444444",
+      "targetValue": "54"
+    },
+    {
+      "symbol": "STK8",
+      "shares": "8",
+      "price": "10",
+      "targetPercentage": "20",
+      "currentValue": "80",
+      "currentPercentage": "22.222222",
+      "driftPercentagePoints": "2.222222",
+      "targetValue": "72"
+    }
+  ],
+  "plan": {
+    "totalValue": "360",
+    "trades": [
+      {
+        "symbol": "STK1",
+        "side": "BUY",
+        "currentPrice": "10",
+        "currentValue": "10",
+        "targetValue": "18",
+        "notional": "8",
+        "estimatedShares": "0.8"
+      },
+      {
+        "symbol": "STK2",
+        "side": "BUY",
+        "currentPrice": "10",
+        "currentValue": "20",
+        "targetValue": "36",
+        "notional": "16",
+        "estimatedShares": "1.6"
+      },
+      {
+        "symbol": "STK3",
+        "side": "BUY",
+        "currentPrice": "10",
+        "currentValue": "30",
+        "targetValue": "54",
+        "notional": "24",
+        "estimatedShares": "2.4"
+      },
+      {
+        "symbol": "STK4",
+        "side": "BUY",
+        "currentPrice": "10",
+        "currentValue": "40",
+        "targetValue": "72",
+        "notional": "32",
+        "estimatedShares": "3.2"
+      },
+      {
+        "symbol": "STK5",
+        "side": "SELL",
+        "currentPrice": "10",
+        "currentValue": "50",
+        "targetValue": "18",
+        "notional": "32",
+        "estimatedShares": "3.2"
+      },
+      {
+        "symbol": "STK6",
+        "side": "SELL",
+        "currentPrice": "10",
+        "currentValue": "60",
+        "targetValue": "36",
+        "notional": "24",
+        "estimatedShares": "2.4"
+      },
+      {
+        "symbol": "STK7",
+        "side": "SELL",
+        "currentPrice": "10",
+        "currentValue": "70",
+        "targetValue": "54",
+        "notional": "16",
+        "estimatedShares": "1.6"
+      },
+      {
+        "symbol": "STK8",
+        "side": "SELL",
+        "currentPrice": "10",
+        "currentValue": "80",
+        "targetValue": "72",
+        "notional": "8",
+        "estimatedShares": "0.8"
+      }
+    ]
+  }
+}

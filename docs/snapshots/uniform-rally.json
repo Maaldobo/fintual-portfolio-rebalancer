@@ -1,0 +1,49 @@
+{
+  "id": "uniform-rally",
+  "title": "Ambas suben 900%",
+  "explanation": "El valor total crece diez veces, pero el peso relativo sigue en 40/60: no hay operaciones.",
+  "baseline": {
+    "prices": {
+      "META": "100",
+      "AAPL": "100"
+    },
+    "shares": {
+      "META": "4",
+      "AAPL": "6"
+    },
+    "plan": {
+      "totalValue": "1000",
+      "trades": []
+    }
+  },
+  "latestPrices": {
+    "META": "1000",
+    "AAPL": "1000"
+  },
+  "positions": [
+    {
+      "symbol": "META",
+      "shares": "4",
+      "price": "1000",
+      "targetPercentage": "40",
+      "currentValue": "4000",
+      "currentPercentage": "40.000000",
+      "driftPercentagePoints": "0.000000",
+      "targetValue": "4000"
+    },
+    {
+      "symbol": "AAPL",
+      "shares": "6",
+      "price": "1000",
+      "targetPercentage": "60",
+      "currentValue": "6000",
+      "currentPercentage": "60.000000",
+      "driftPercentagePoints": "0.000000",
+      "targetValue": "6000"
+    }
+  ],
+  "plan": {
+    "totalValue": "10000",
+    "trades": []
+  }
+}

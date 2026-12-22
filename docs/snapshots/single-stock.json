@@ -1,0 +1,36 @@
+{
+  "id": "single-stock",
+  "title": "Un símbolo, objetivo 100%",
+  "explanation": "Todo el capital está en una sola acción; ya cumple su objetivo.",
+  "baseline": {
+    "prices": {
+      "MSFT": "400"
+    },
+    "shares": {
+      "MSFT": "2.5"
+    },
+    "plan": {
+      "totalValue": "1000",
+      "trades": []
+    }
+  },
+  "latestPrices": {
+    "MSFT": "400"
+  },
+  "positions": [
+    {
+      "symbol": "MSFT",
+      "shares": "2.5",
+      "price": "400",
+      "targetPercentage": "100",
+      "currentValue": "1000",
+      "currentPercentage": "100.000000",
+      "driftPercentagePoints": "0.000000",
+      "targetValue": "1000"
+    }
+  ],
+  "plan": {
+    "totalValue": "1000",
+    "trades": []
+  }
+}

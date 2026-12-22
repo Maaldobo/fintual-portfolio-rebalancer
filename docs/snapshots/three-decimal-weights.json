@@ -1,0 +1,118 @@
+{
+  "id": "three-decimal-weights",
+  "title": "Tres símbolos, pesos y cantidades decimales",
+  "explanation": "Objetivo 12.5/37.5/50 con cantidades 5/1.25/5. Los pesos son parámetros y no dependen de META/AAPL.",
+  "baseline": {
+    "prices": {
+      "AAA": "10",
+      "BBB": "20",
+      "CCC": "5"
+    },
+    "shares": {
+      "AAA": "5",
+      "BBB": "1.25",
+      "CCC": "5"
+    },
+    "plan": {
+      "totalValue": "100",
+      "trades": [
+        {
+          "symbol": "AAA",
+          "side": "SELL",
+          "currentPrice": "10",
+          "currentValue": "50",
+          "targetValue": "12.5",
+          "notional": "37.5",
+          "estimatedShares": "3.75"
+        },
+        {
+          "symbol": "BBB",
+          "side": "BUY",
+          "currentPrice": "20",
+          "currentValue": "25",
+          "targetValue": "37.5",
+          "notional": "12.5",
+          "estimatedShares": "0.625"
+        },
+        {
+          "symbol": "CCC",
+          "side": "BUY",
+          "currentPrice": "5",
+          "currentValue": "25",
+          "targetValue": "50",
+          "notional": "25",
+          "estimatedShares": "5"
+        }
+      ]
+    }
+  },
+  "latestPrices": {
+    "AAA": "10",
+    "BBB": "20",
+    "CCC": "5"
+  },
+  "positions": [
+    {
+      "symbol": "AAA",
+      "shares": "5",
+      "price": "10",
+      "targetPercentage": "12.5",
+      "currentValue": "50",
+      "currentPercentage": "50.000000",
+      "driftPercentagePoints": "37.500000",
+      "targetValue": "12.5"
+    },
+    {
+      "symbol": "BBB",
+      "shares": "1.25",
+      "price": "20",
+      "targetPercentage": "37.5",
+      "currentValue": "25",
+      "currentPercentage": "25.000000",
+      "driftPercentagePoints": "-12.500000",
+      "targetValue": "37.5"
+    },
+    {
+      "symbol": "CCC",
+      "shares": "5",
+      "price": "5",
+      "targetPercentage": "50",
+      "currentValue": "25",
+      "currentPercentage": "25.000000",
+      "driftPercentagePoints": "-25.000000",
+      "targetValue": "50"
+    }
+  ],
+  "plan": {
+    "totalValue": "100",
+    "trades": [
+      {
+        "symbol": "AAA",
+        "side": "SELL",
+        "currentPrice": "10",
+        "currentValue": "50",
+        "targetValue": "12.5",
+        "notional": "37.5",
+        "estimatedShares": "3.75"
+      },
+      {
+        "symbol": "BBB",
+        "side": "BUY",
+        "currentPrice": "20",
+        "currentValue": "25",
+        "targetValue": "37.5",
+        "notional": "12.5",
+        "estimatedShares": "0.625"
+      },
+      {
+        "symbol": "CCC",
+        "side": "BUY",
+        "currentPrice": "5",
+        "currentValue": "25",
+        "targetValue": "50",
+        "notional": "25",
+        "estimatedShares": "5"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "balanced",
+  "title": "Sin cambios",
+  "explanation": "La cartera permanece en 40/60 y no requiere operaciones.",
+  "baseline": {
+    "prices": {
+      "META": "100",
+      "AAPL": "100"
+    },
+    "shares": {
+      "META": "4",
+      "AAPL": "6"
+    },
+    "plan": {
+      "totalValue": "1000",
+      "trades": []
+    }
+  },
+  "latestPrices": {
+    "META": "100",
+    "AAPL": "100"
+  },
+  "positions": [
+    {
+      "symbol": "META",
+      "shares": "4",
+      "price": "100",
+      "targetPercentage": "40",
+      "currentValue": "400",
+      "currentPercentage": "40.000000",
+      "driftPercentagePoints": "0.000000",
+      "targetValue": "400"
+    },
+    {
+      "symbol": "AAPL",
+      "shares": "6",
+      "price": "100",
+      "targetPercentage": "60",
+      "currentValue": "600",
+      "currentPercentage": "60.000000",
+      "driftPercentagePoints": "0.000000",
+      "targetValue": "600"
+    }
+  ],
+  "plan": {
+    "totalValue": "1000",
+    "trades": []
+  }
+}

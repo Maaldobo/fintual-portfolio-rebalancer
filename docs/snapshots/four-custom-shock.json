@@ -1,0 +1,149 @@
+{
+  "id": "four-custom-shock",
+  "title": "Cuatro símbolos con shocks distintos",
+  "explanation": "Sobre la distribución 25/35/15/25, AAPL cae 90%, MSFT sube 900%, NVDA cae 99% y AMZN mantiene precio. El capital y cada objetivo se recalculan.",
+  "baseline": {
+    "prices": {
+      "AAPL": "200",
+      "MSFT": "400",
+      "NVDA": "100",
+      "AMZN": "150"
+    },
+    "shares": {
+      "AAPL": "3",
+      "MSFT": "1",
+      "NVDA": "2",
+      "AMZN": "2"
+    },
+    "plan": {
+      "totalValue": "1500",
+      "trades": [
+        {
+          "symbol": "AAPL",
+          "side": "SELL",
+          "currentPrice": "200",
+          "currentValue": "600",
+          "targetValue": "375",
+          "notional": "225",
+          "estimatedShares": "1.125"
+        },
+        {
+          "symbol": "AMZN",
+          "side": "BUY",
+          "currentPrice": "150",
+          "currentValue": "300",
+          "targetValue": "375",
+          "notional": "75",
+          "estimatedShares": "0.5"
+        },
+        {
+          "symbol": "MSFT",
+          "side": "BUY",
+          "currentPrice": "400",
+          "currentValue": "400",
+          "targetValue": "525",
+          "notional": "125",
+          "estimatedShares": "0.3125"
+        },
+        {
+          "symbol": "NVDA",
+          "side": "BUY",
+          "currentPrice": "100",
+          "currentValue": "200",
+          "targetValue": "225",
+          "notional": "25",
+          "estimatedShares": "0.25"
+        }
+      ]
+    }
+  },
+  "latestPrices": {
+    "AAPL": "20",
+    "MSFT": "4000",
+    "NVDA": "1",
+    "AMZN": "150"
+  },
+  "positions": [
+    {
+      "symbol": "AAPL",
+      "shares": "3",
+      "price": "20",
+      "targetPercentage": "25",
+      "currentValue": "60",
+      "currentPercentage": "1.375516",
+      "driftPercentagePoints": "-23.624484",
+      "targetValue": "1090.5"
+    },
+    {
+      "symbol": "MSFT",
+      "shares": "1",
+      "price": "4000",
+      "targetPercentage": "35",
+      "currentValue": "4000",
+      "currentPercentage": "91.701055",
+      "driftPercentagePoints": "56.701055",
+      "targetValue": "1526.7"
+    },
+    {
+      "symbol": "NVDA",
+      "shares": "2",
+      "price": "1",
+      "targetPercentage": "15",
+      "currentValue": "2",
+      "currentPercentage": "0.045851",
+      "driftPercentagePoints": "-14.954149",
+      "targetValue": "654.3"
+    },
+    {
+      "symbol": "AMZN",
+      "shares": "2",
+      "price": "150",
+      "targetPercentage": "25",
+      "currentValue": "300",
+      "currentPercentage": "6.877579",
+      "driftPercentagePoints": "-18.122421",
+      "targetValue": "1090.5"
+    }
+  ],
+  "plan": {
+    "totalValue": "4362",
+    "trades": [
+      {
+        "symbol": "AAPL",
+        "side": "BUY",
+        "currentPrice": "20",
+        "currentValue": "60",
+        "targetValue": "1090.5",
+        "notional": "1030.5",
+        "estimatedShares": "51.525"
+      },
+      {
+        "symbol": "AMZN",
+        "side": "BUY",
+        "currentPrice": "150",
+        "currentValue": "300",
+        "targetValue": "1090.5",
+        "notional": "790.5",
+        "estimatedShares": "5.27"
+      },
+      {
+        "symbol": "MSFT",
+        "side": "SELL",
+        "currentPrice": "4000",
+        "currentValue": "4000",
+        "targetValue": "1526.7",
+        "notional": "2473.3",
+        "estimatedShares": "0.618325"
+      },
+      {
+        "symbol": "NVDA",
+        "side": "BUY",
+        "currentPrice": "1",
+        "currentValue": "2",
+        "targetValue": "654.3",
+        "notional": "652.3",
+        "estimatedShares": "652.3"
+      }
+    ]
+  }
+}
