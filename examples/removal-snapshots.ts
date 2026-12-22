@@ -1,0 +1,13 @@
+import { writeFileSync } from "node:fs";
+import { Portfolio, Stock } from "../src/portfolio.ts";
+const stocks = [new Stock("AAPL","200"),new Stock("MSFT","400"),new Stock("NVDA","100"),new Stock("AMZN","150")];
+const portfolio = new Portfolio(stocks.map((stock,i)=>({stock,shares:["3","1","2","2"][i]!})),stocks.map((stock,i)=>({stock,percentage:["25","35","15","25"][i]!})));
+const before = portfolio.rebalance();
+const draft = portfolio.beginRemoval(["NVDA"]);
+const pending = draft.preview();
+draft.redistribute({kind:"custom",percentages:{AAPL:"30",MSFT:"40",AMZN:"30"}});
+const proposed = draft.preview();
+const beforeConfirmation = portfolio.rebalance();
+draft.commit(true);
+const after = portfolio.rebalance();
+writeFileSync(new URL("../docs/snapshots/removal-custom.json",import.meta.url),JSON.stringify({before,pending,proposed,beforeConfirmation,after},null,2)+"\n");
