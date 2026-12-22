@@ -1,0 +1,1095 @@
+{
+  "synthetic": true,
+  "clock": 100000,
+  "snapshots": [
+    {
+      "id": "S01",
+      "name": "Agregar AMD y quitar NVDA; shocks opuestos",
+      "shocks": [
+        {
+          "symbol": "AAPL",
+          "kind": "percent",
+          "value": "900"
+        },
+        {
+          "symbol": "MSFT",
+          "kind": "percent",
+          "value": "-99"
+        },
+        {
+          "symbol": "AMD",
+          "kind": "percent",
+          "value": "400"
+        }
+      ],
+      "beforePriceChanges": "1500",
+      "beforeExecution": "6504",
+      "afterExecution": "6504",
+      "conserved": true,
+      "allocations": [
+        {
+          "symbol": "AAPL",
+          "percentage": "30"
+        },
+        {
+          "symbol": "MSFT",
+          "percentage": "35"
+        },
+        {
+          "symbol": "AMZN",
+          "percentage": "15"
+        },
+        {
+          "symbol": "AMD",
+          "percentage": "20"
+        }
+      ],
+      "trades": [
+        {
+          "symbol": "AAPL",
+          "side": "SELL",
+          "shares": "2.0244",
+          "price": "2000",
+          "notional": "4048.8"
+        },
+        {
+          "symbol": "NVDA",
+          "side": "SELL",
+          "shares": "2",
+          "price": "100",
+          "notional": "200"
+        },
+        {
+          "symbol": "AMD",
+          "side": "BUY",
+          "shares": "2.168",
+          "price": "600",
+          "notional": "1300.8"
+        },
+        {
+          "symbol": "AMZN",
+          "side": "BUY",
+          "shares": "4.504",
+          "price": "150",
+          "notional": "675.6"
+        },
+        {
+          "symbol": "MSFT",
+          "side": "BUY",
+          "shares": "568.1",
+          "price": "4",
+          "notional": "2272.4"
+        }
+      ],
+      "positions": [
+        {
+          "symbol": "AAPL",
+          "shares": "0.9756"
+        },
+        {
+          "symbol": "AMD",
+          "shares": "2.168"
+        },
+        {
+          "symbol": "AMZN",
+          "shares": "6.504"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "569.1"
+        }
+      ],
+      "cash": "0",
+      "rows": [
+        {
+          "symbol": "AAPL",
+          "shares": "0.9756",
+          "price": "2000",
+          "value": "1951.2"
+        },
+        {
+          "symbol": "AMD",
+          "shares": "2.168",
+          "price": "600",
+          "value": "1300.8"
+        },
+        {
+          "symbol": "AMZN",
+          "shares": "6.504",
+          "price": "150",
+          "value": "975.6"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "569.1",
+          "price": "4",
+          "value": "2276.4"
+        }
+      ],
+      "persisted": {
+        "schema": 1,
+        "revision": 5,
+        "market": [
+          {
+            "symbol": "AAPL",
+            "name": "Apple",
+            "price": "2000",
+            "previousPrice": "200"
+          },
+          {
+            "symbol": "MSFT",
+            "name": "Microsoft",
+            "price": "4",
+            "previousPrice": "400"
+          },
+          {
+            "symbol": "NVDA",
+            "name": "NVIDIA",
+            "price": "100",
+            "previousPrice": "100"
+          },
+          {
+            "symbol": "AMZN",
+            "name": "Amazon",
+            "price": "150",
+            "previousPrice": "150"
+          },
+          {
+            "symbol": "GOOGL",
+            "name": "Alphabet",
+            "price": "175",
+            "previousPrice": "175"
+          },
+          {
+            "symbol": "META",
+            "name": "Meta",
+            "price": "500",
+            "previousPrice": "500"
+          },
+          {
+            "symbol": "TSLA",
+            "name": "Tesla",
+            "price": "250",
+            "previousPrice": "250"
+          },
+          {
+            "symbol": "NFLX",
+            "name": "Netflix",
+            "price": "600",
+            "previousPrice": "600"
+          },
+          {
+            "symbol": "AMD",
+            "name": "AMD",
+            "price": "600",
+            "previousPrice": "120"
+          },
+          {
+            "symbol": "BABA",
+            "name": "Alibaba",
+            "price": "80",
+            "previousPrice": "80"
+          }
+        ],
+        "portfolios": [
+          {
+            "id": "legacy",
+            "name": "Portafolio inicial",
+            "initialFunds": "1500",
+            "cash": "0",
+            "positions": [
+              {
+                "symbol": "AAPL",
+                "shares": "0.9756"
+              },
+              {
+                "symbol": "AMD",
+                "shares": "2.168"
+              },
+              {
+                "symbol": "AMZN",
+                "shares": "6.504"
+              },
+              {
+                "symbol": "MSFT",
+                "shares": "569.1"
+              }
+            ],
+            "allocations": [
+              {
+                "symbol": "AAPL",
+                "percentage": "30"
+              },
+              {
+                "symbol": "MSFT",
+                "percentage": "35"
+              },
+              {
+                "symbol": "AMZN",
+                "percentage": "15"
+              },
+              {
+                "symbol": "AMD",
+                "percentage": "20"
+              }
+            ],
+            "lastRebalance": {
+              "executedAt": 100000,
+              "sourceRevision": 4,
+              "trades": [
+                {
+                  "symbol": "AAPL",
+                  "side": "SELL",
+                  "shares": "2.0244",
+                  "price": "2000",
+                  "notional": "4048.8"
+                },
+                {
+                  "symbol": "NVDA",
+                  "side": "SELL",
+                  "shares": "2",
+                  "price": "100",
+                  "notional": "200"
+                },
+                {
+                  "symbol": "AMD",
+                  "side": "BUY",
+                  "shares": "2.168",
+                  "price": "600",
+                  "notional": "1300.8"
+                },
+                {
+                  "symbol": "AMZN",
+                  "side": "BUY",
+                  "shares": "4.504",
+                  "price": "150",
+                  "notional": "675.6"
+                },
+                {
+                  "symbol": "MSFT",
+                  "side": "BUY",
+                  "shares": "568.1",
+                  "price": "4",
+                  "notional": "2272.4"
+                }
+              ]
+            }
+          }
+        ],
+        "nextSimulationAt": 700000
+      }
+    },
+    {
+      "id": "S02",
+      "name": "Quitar AMD adquirido y repartir proporcionalmente",
+      "shocks": [
+        {
+          "symbol": "AMD",
+          "kind": "percent",
+          "value": "-99"
+        },
+        {
+          "symbol": "AMZN",
+          "kind": "percent",
+          "value": "900"
+        }
+      ],
+      "beforePriceChanges": "6504",
+      "beforeExecution": "13996.608",
+      "afterExecution": "13996.608",
+      "conserved": true,
+      "allocations": [
+        {
+          "symbol": "AAPL",
+          "percentage": "37.5"
+        },
+        {
+          "symbol": "MSFT",
+          "percentage": "43.75"
+        },
+        {
+          "symbol": "AMZN",
+          "percentage": "18.75"
+        }
+      ],
+      "trades": [
+        {
+          "symbol": "AMD",
+          "side": "SELL",
+          "shares": "2.168",
+          "price": "6",
+          "notional": "13.008"
+        },
+        {
+          "symbol": "AMZN",
+          "side": "SELL",
+          "shares": "4.754424",
+          "price": "1500",
+          "notional": "7131.636"
+        },
+        {
+          "symbol": "AAPL",
+          "side": "BUY",
+          "shares": "1.648764",
+          "price": "2000",
+          "notional": "3297.528"
+        },
+        {
+          "symbol": "MSFT",
+          "side": "BUY",
+          "shares": "961.779",
+          "price": "4",
+          "notional": "3847.116"
+        }
+      ],
+      "positions": [
+        {
+          "symbol": "AAPL",
+          "shares": "2.624364"
+        },
+        {
+          "symbol": "AMZN",
+          "shares": "1.749576"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "1530.879"
+        }
+      ],
+      "cash": "0",
+      "rows": [
+        {
+          "symbol": "AAPL",
+          "shares": "2.624364",
+          "price": "2000",
+          "value": "5248.728"
+        },
+        {
+          "symbol": "AMZN",
+          "shares": "1.749576",
+          "price": "1500",
+          "value": "2624.364"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "1530.879",
+          "price": "4",
+          "value": "6123.516"
+        }
+      ],
+      "persisted": {
+        "schema": 1,
+        "revision": 9,
+        "market": [
+          {
+            "symbol": "AAPL",
+            "name": "Apple",
+            "price": "2000",
+            "previousPrice": "200"
+          },
+          {
+            "symbol": "MSFT",
+            "name": "Microsoft",
+            "price": "4",
+            "previousPrice": "400"
+          },
+          {
+            "symbol": "NVDA",
+            "name": "NVIDIA",
+            "price": "100",
+            "previousPrice": "100"
+          },
+          {
+            "symbol": "AMZN",
+            "name": "Amazon",
+            "price": "1500",
+            "previousPrice": "150"
+          },
+          {
+            "symbol": "GOOGL",
+            "name": "Alphabet",
+            "price": "175",
+            "previousPrice": "175"
+          },
+          {
+            "symbol": "META",
+            "name": "Meta",
+            "price": "500",
+            "previousPrice": "500"
+          },
+          {
+            "symbol": "TSLA",
+            "name": "Tesla",
+            "price": "250",
+            "previousPrice": "250"
+          },
+          {
+            "symbol": "NFLX",
+            "name": "Netflix",
+            "price": "600",
+            "previousPrice": "600"
+          },
+          {
+            "symbol": "AMD",
+            "name": "AMD",
+            "price": "6",
+            "previousPrice": "600"
+          },
+          {
+            "symbol": "BABA",
+            "name": "Alibaba",
+            "price": "80",
+            "previousPrice": "80"
+          }
+        ],
+        "portfolios": [
+          {
+            "id": "legacy",
+            "name": "Portafolio inicial",
+            "initialFunds": "1500",
+            "cash": "0",
+            "positions": [
+              {
+                "symbol": "AAPL",
+                "shares": "2.624364"
+              },
+              {
+                "symbol": "AMZN",
+                "shares": "1.749576"
+              },
+              {
+                "symbol": "MSFT",
+                "shares": "1530.879"
+              }
+            ],
+            "allocations": [
+              {
+                "symbol": "AAPL",
+                "percentage": "37.5"
+              },
+              {
+                "symbol": "MSFT",
+                "percentage": "43.75"
+              },
+              {
+                "symbol": "AMZN",
+                "percentage": "18.75"
+              }
+            ],
+            "lastRebalance": {
+              "executedAt": 100000,
+              "sourceRevision": 8,
+              "trades": [
+                {
+                  "symbol": "AMD",
+                  "side": "SELL",
+                  "shares": "2.168",
+                  "price": "6",
+                  "notional": "13.008"
+                },
+                {
+                  "symbol": "AMZN",
+                  "side": "SELL",
+                  "shares": "4.754424",
+                  "price": "1500",
+                  "notional": "7131.636"
+                },
+                {
+                  "symbol": "AAPL",
+                  "side": "BUY",
+                  "shares": "1.648764",
+                  "price": "2000",
+                  "notional": "3297.528"
+                },
+                {
+                  "symbol": "MSFT",
+                  "side": "BUY",
+                  "shares": "961.779",
+                  "price": "4",
+                  "notional": "3847.116"
+                }
+              ]
+            }
+          }
+        ],
+        "nextSimulationAt": 700000
+      }
+    },
+    {
+      "id": "S03",
+      "name": "Agregar NVDA y TSLA con pesos decimales y cotizaciones extremas",
+      "shocks": [
+        {
+          "symbol": "MSFT",
+          "kind": "percent",
+          "value": "1000"
+        },
+        {
+          "symbol": "NVDA",
+          "kind": "price",
+          "value": "0.03"
+        },
+        {
+          "symbol": "TSLA",
+          "kind": "percent",
+          "value": "1000"
+        },
+        {
+          "symbol": "AMZN",
+          "kind": "percent",
+          "value": "-99"
+        }
+      ],
+      "beforePriceChanges": "13996.608",
+      "beforeExecution": "72633.64764",
+      "afterExecution": "72633.64764",
+      "conserved": true,
+      "allocations": [
+        {
+          "symbol": "AAPL",
+          "percentage": "20"
+        },
+        {
+          "symbol": "MSFT",
+          "percentage": "33.33333333"
+        },
+        {
+          "symbol": "AMZN",
+          "percentage": "26.66666667"
+        },
+        {
+          "symbol": "NVDA",
+          "percentage": "10"
+        },
+        {
+          "symbol": "TSLA",
+          "percentage": "10"
+        }
+      ],
+      "trades": [
+        {
+          "symbol": "MSFT",
+          "side": "SELL",
+          "shares": "980.6240937",
+          "price": "44",
+          "notional": "43147.4601228"
+        },
+        {
+          "symbol": "AAPL",
+          "side": "BUY",
+          "shares": "4.63900076",
+          "price": "2000",
+          "notional": "9278.00152"
+        },
+        {
+          "symbol": "AMZN",
+          "side": "BUY",
+          "shares": "1289.51527109",
+          "price": "15",
+          "notional": "19342.72906635"
+        },
+        {
+          "symbol": "NVDA",
+          "side": "BUY",
+          "shares": "242112.1588",
+          "price": "0.03",
+          "notional": "7263.364764"
+        },
+        {
+          "symbol": "TSLA",
+          "side": "BUY",
+          "shares": "2.64122355",
+          "price": "2750",
+          "notional": "7263.3647625"
+        }
+      ],
+      "positions": [
+        {
+          "symbol": "AAPL",
+          "shares": "7.26336476"
+        },
+        {
+          "symbol": "AMZN",
+          "shares": "1291.26484709"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "550.2549063"
+        },
+        {
+          "symbol": "NVDA",
+          "shares": "242112.1588"
+        },
+        {
+          "symbol": "TSLA",
+          "shares": "2.64122355"
+        }
+      ],
+      "cash": "0.00000995",
+      "rows": [
+        {
+          "symbol": "AAPL",
+          "shares": "7.26336476",
+          "price": "2000",
+          "value": "14526.72952"
+        },
+        {
+          "symbol": "AMZN",
+          "shares": "1291.26484709",
+          "price": "15",
+          "value": "19368.97270635"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "550.2549063",
+          "price": "44",
+          "value": "24211.2158772"
+        },
+        {
+          "symbol": "NVDA",
+          "shares": "242112.1588",
+          "price": "0.03",
+          "value": "7263.364764"
+        },
+        {
+          "symbol": "TSLA",
+          "shares": "2.64122355",
+          "price": "2750",
+          "value": "7263.3647625"
+        }
+      ],
+      "persisted": {
+        "schema": 1,
+        "revision": 15,
+        "market": [
+          {
+            "symbol": "AAPL",
+            "name": "Apple",
+            "price": "2000",
+            "previousPrice": "200"
+          },
+          {
+            "symbol": "MSFT",
+            "name": "Microsoft",
+            "price": "44",
+            "previousPrice": "4"
+          },
+          {
+            "symbol": "NVDA",
+            "name": "NVIDIA",
+            "price": "0.03",
+            "previousPrice": "100"
+          },
+          {
+            "symbol": "AMZN",
+            "name": "Amazon",
+            "price": "15",
+            "previousPrice": "1500"
+          },
+          {
+            "symbol": "GOOGL",
+            "name": "Alphabet",
+            "price": "175",
+            "previousPrice": "175"
+          },
+          {
+            "symbol": "META",
+            "name": "Meta",
+            "price": "500",
+            "previousPrice": "500"
+          },
+          {
+            "symbol": "TSLA",
+            "name": "Tesla",
+            "price": "2750",
+            "previousPrice": "250"
+          },
+          {
+            "symbol": "NFLX",
+            "name": "Netflix",
+            "price": "600",
+            "previousPrice": "600"
+          },
+          {
+            "symbol": "AMD",
+            "name": "AMD",
+            "price": "6",
+            "previousPrice": "600"
+          },
+          {
+            "symbol": "BABA",
+            "name": "Alibaba",
+            "price": "80",
+            "previousPrice": "80"
+          }
+        ],
+        "portfolios": [
+          {
+            "id": "legacy",
+            "name": "Portafolio inicial",
+            "initialFunds": "1500",
+            "cash": "0.00000995",
+            "positions": [
+              {
+                "symbol": "AAPL",
+                "shares": "7.26336476"
+              },
+              {
+                "symbol": "AMZN",
+                "shares": "1291.26484709"
+              },
+              {
+                "symbol": "MSFT",
+                "shares": "550.2549063"
+              },
+              {
+                "symbol": "NVDA",
+                "shares": "242112.1588"
+              },
+              {
+                "symbol": "TSLA",
+                "shares": "2.64122355"
+              }
+            ],
+            "allocations": [
+              {
+                "symbol": "AAPL",
+                "percentage": "20"
+              },
+              {
+                "symbol": "MSFT",
+                "percentage": "33.33333333"
+              },
+              {
+                "symbol": "AMZN",
+                "percentage": "26.66666667"
+              },
+              {
+                "symbol": "NVDA",
+                "percentage": "10"
+              },
+              {
+                "symbol": "TSLA",
+                "percentage": "10"
+              }
+            ],
+            "lastRebalance": {
+              "executedAt": 100000,
+              "sourceRevision": 14,
+              "trades": [
+                {
+                  "symbol": "MSFT",
+                  "side": "SELL",
+                  "shares": "980.6240937",
+                  "price": "44",
+                  "notional": "43147.4601228"
+                },
+                {
+                  "symbol": "AAPL",
+                  "side": "BUY",
+                  "shares": "4.63900076",
+                  "price": "2000",
+                  "notional": "9278.00152"
+                },
+                {
+                  "symbol": "AMZN",
+                  "side": "BUY",
+                  "shares": "1289.51527109",
+                  "price": "15",
+                  "notional": "19342.72906635"
+                },
+                {
+                  "symbol": "NVDA",
+                  "side": "BUY",
+                  "shares": "242112.1588",
+                  "price": "0.03",
+                  "notional": "7263.364764"
+                },
+                {
+                  "symbol": "TSLA",
+                  "side": "BUY",
+                  "shares": "2.64122355",
+                  "price": "2750",
+                  "notional": "7263.3647625"
+                }
+              ]
+            }
+          }
+        ],
+        "nextSimulationAt": 700000
+      }
+    },
+    {
+      "id": "S04",
+      "name": "Quitar AAPL y revertir shocks con residuo",
+      "shocks": [
+        {
+          "symbol": "MSFT",
+          "kind": "percent",
+          "value": "-99.9"
+        },
+        {
+          "symbol": "NVDA",
+          "kind": "percent",
+          "value": "1000"
+        }
+      ],
+      "beforePriceChanges": "72633.64764",
+      "beforeExecution": "121080.2906186772",
+      "afterExecution": "121080.2906186772",
+      "conserved": true,
+      "allocations": [
+        {
+          "symbol": "MSFT",
+          "percentage": "40"
+        },
+        {
+          "symbol": "AMZN",
+          "percentage": "30"
+        },
+        {
+          "symbol": "NVDA",
+          "percentage": "20"
+        },
+        {
+          "symbol": "TSLA",
+          "percentage": "10"
+        }
+      ],
+      "trades": [
+        {
+          "symbol": "AAPL",
+          "side": "SELL",
+          "shares": "7.26336476",
+          "price": "2000",
+          "notional": "14526.72952"
+        },
+        {
+          "symbol": "NVDA",
+          "side": "SELL",
+          "shares": "168730.16448566",
+          "price": "0.33",
+          "notional": "55680.9542802678"
+        },
+        {
+          "symbol": "AMZN",
+          "side": "BUY",
+          "shares": "1130.34096528",
+          "price": "15",
+          "notional": "16955.1144792"
+        },
+        {
+          "symbol": "MSFT",
+          "side": "BUY",
+          "shares": "1100179.65980894",
+          "price": "0.044",
+          "notional": "48407.90503159336"
+        },
+        {
+          "symbol": "TSLA",
+          "side": "BUY",
+          "shares": "1.7616961",
+          "price": "2750",
+          "notional": "4844.664275"
+        }
+      ],
+      "positions": [
+        {
+          "symbol": "AMZN",
+          "shares": "2421.60581237"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "1100729.91471524"
+        },
+        {
+          "symbol": "NVDA",
+          "shares": "73381.99431434"
+        },
+        {
+          "symbol": "TSLA",
+          "shares": "4.40291965"
+        }
+      ],
+      "cash": "0.00002442444",
+      "rows": [
+        {
+          "symbol": "AMZN",
+          "shares": "2421.60581237",
+          "price": "15",
+          "value": "36324.08718555"
+        },
+        {
+          "symbol": "MSFT",
+          "shares": "1100729.91471524",
+          "price": "0.044",
+          "value": "48432.11624747056"
+        },
+        {
+          "symbol": "NVDA",
+          "shares": "73381.99431434",
+          "price": "0.33",
+          "value": "24216.0581237322"
+        },
+        {
+          "symbol": "TSLA",
+          "shares": "4.40291965",
+          "price": "2750",
+          "value": "12108.0290375"
+        }
+      ],
+      "persisted": {
+        "schema": 1,
+        "revision": 19,
+        "market": [
+          {
+            "symbol": "AAPL",
+            "name": "Apple",
+            "price": "2000",
+            "previousPrice": "200"
+          },
+          {
+            "symbol": "MSFT",
+            "name": "Microsoft",
+            "price": "0.044",
+            "previousPrice": "44"
+          },
+          {
+            "symbol": "NVDA",
+            "name": "NVIDIA",
+            "price": "0.33",
+            "previousPrice": "0.03"
+          },
+          {
+            "symbol": "AMZN",
+            "name": "Amazon",
+            "price": "15",
+            "previousPrice": "1500"
+          },
+          {
+            "symbol": "GOOGL",
+            "name": "Alphabet",
+            "price": "175",
+            "previousPrice": "175"
+          },
+          {
+            "symbol": "META",
+            "name": "Meta",
+            "price": "500",
+            "previousPrice": "500"
+          },
+          {
+            "symbol": "TSLA",
+            "name": "Tesla",
+            "price": "2750",
+            "previousPrice": "250"
+          },
+          {
+            "symbol": "NFLX",
+            "name": "Netflix",
+            "price": "600",
+            "previousPrice": "600"
+          },
+          {
+            "symbol": "AMD",
+            "name": "AMD",
+            "price": "6",
+            "previousPrice": "600"
+          },
+          {
+            "symbol": "BABA",
+            "name": "Alibaba",
+            "price": "80",
+            "previousPrice": "80"
+          }
+        ],
+        "portfolios": [
+          {
+            "id": "legacy",
+            "name": "Portafolio inicial",
+            "initialFunds": "1500",
+            "cash": "0.00002442444",
+            "positions": [
+              {
+                "symbol": "AMZN",
+                "shares": "2421.60581237"
+              },
+              {
+                "symbol": "MSFT",
+                "shares": "1100729.91471524"
+              },
+              {
+                "symbol": "NVDA",
+                "shares": "73381.99431434"
+              },
+              {
+                "symbol": "TSLA",
+                "shares": "4.40291965"
+              }
+            ],
+            "allocations": [
+              {
+                "symbol": "MSFT",
+                "percentage": "40"
+              },
+              {
+                "symbol": "AMZN",
+                "percentage": "30"
+              },
+              {
+                "symbol": "NVDA",
+                "percentage": "20"
+              },
+              {
+                "symbol": "TSLA",
+                "percentage": "10"
+              }
+            ],
+            "lastRebalance": {
+              "executedAt": 100000,
+              "sourceRevision": 18,
+              "trades": [
+                {
+                  "symbol": "AAPL",
+                  "side": "SELL",
+                  "shares": "7.26336476",
+                  "price": "2000",
+                  "notional": "14526.72952"
+                },
+                {
+                  "symbol": "NVDA",
+                  "side": "SELL",
+                  "shares": "168730.16448566",
+                  "price": "0.33",
+                  "notional": "55680.9542802678"
+                },
+                {
+                  "symbol": "AMZN",
+                  "side": "BUY",
+                  "shares": "1130.34096528",
+                  "price": "15",
+                  "notional": "16955.1144792"
+                },
+                {
+                  "symbol": "MSFT",
+                  "side": "BUY",
+                  "shares": "1100179.65980894",
+                  "price": "0.044",
+                  "notional": "48407.90503159336"
+                },
+                {
+                  "symbol": "TSLA",
+                  "side": "BUY",
+                  "shares": "1.7616961",
+                  "price": "2750",
+                  "notional": "4844.664275"
+                }
+              ]
+            }
+          }
+        ],
+        "nextSimulationAt": 700000
+      }
+    }
+  ]
+}
