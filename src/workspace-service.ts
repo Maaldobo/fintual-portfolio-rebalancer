@@ -27,6 +27,10 @@ export class WorkspaceService{
  #check(revision:number){if(revision!==this.#data.revision)throw Error("Los datos cambiaron. Revisa la propuesta actualizada antes de guardar.");}
  #prepare(input:Draft):Account{
   this.#check(input.revision);if(!Array.isArray(input.allocations)||!input.allocations.length)throw Error("Selecciona al menos una acción.");
+  // JSON callers can bypass the TypeScript union. Validate before preview or save.
+  if (input.redistribution !== undefined && input.redistribution !== "manual" && input.redistribution !== "proportional") {
+   throw Error("Para repartir el porcentaje usa manual o proportional.");
+  }
   const existing=input.id?this.#data.portfolios.find(p=>p.id===input.id):undefined;if(input.id&&!existing)throw Error("Portafolio inexistente.");
   let name=(input.name??"").trim();if(!name)name=existing?.name??`Portafolio-${randomUUID().slice(0,6).toUpperCase()}`;if(name.length>80)throw Error("El nombre admite hasta 80 caracteres.");
   const account:Account=existing?clone(existing):{id:randomUUID(),name,initialFunds:(input.funds??"").trim()||String(1000+Math.floor(this.#random()*9001)),cash:"0",positions:[],allocations:[]};account.name=name;
