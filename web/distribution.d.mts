@@ -1,0 +1,1 @@
+export function distributionRows(account:{allocations:{symbol:string;percentage:string}[];rows:{symbol:string;value:string}[];totalValue:string}):{symbol:string;currentPercentage:string;targetPercentage:string}[];
