@@ -1,0 +1,1006 @@
+{
+  "version": "v13",
+  "date": "2026-12-21",
+  "tests": 153,
+  "passed": 153,
+  "failed": 0,
+  "skipped": 0,
+  "inventory": [
+    {
+      "id": "T001",
+      "name": "custom snapshot: single-stock",
+      "status": "passed"
+    },
+    {
+      "id": "T002",
+      "name": "custom snapshot: three-decimal-weights",
+      "status": "passed"
+    },
+    {
+      "id": "T003",
+      "name": "custom snapshot: four-custom",
+      "status": "passed"
+    },
+    {
+      "id": "T004",
+      "name": "custom snapshot: four-custom-shock",
+      "status": "passed"
+    },
+    {
+      "id": "T005",
+      "name": "custom snapshot: five-with-zero-target",
+      "status": "passed"
+    },
+    {
+      "id": "T006",
+      "name": "custom snapshot: eight-custom",
+      "status": "passed"
+    },
+    {
+      "id": "T007",
+      "name": "four custom symbols produce independently calculated trade amounts",
+      "status": "passed"
+    },
+    {
+      "id": "T008",
+      "name": "100 different symbols and 1 percent targets are accepted",
+      "status": "passed"
+    },
+    {
+      "id": "T009",
+      "name": "configure adds a third symbol with its quantity and a custom distribution",
+      "status": "passed"
+    },
+    {
+      "id": "T010",
+      "name": "configure replaces quantities instead of accumulating the previous position",
+      "status": "passed"
+    },
+    {
+      "id": "T011",
+      "name": "configure changes custom percentages including a zero target",
+      "status": "passed"
+    },
+    {
+      "id": "T012",
+      "name": "failed reconfiguration preserves all previous holdings and targets",
+      "status": "passed"
+    },
+    {
+      "id": "T013",
+      "name": "replacement configuration stops reading symbols no longer supplied",
+      "status": "passed"
+    },
+    {
+      "id": "T014",
+      "name": "configure copies supplied quantities and percentages",
+      "status": "passed"
+    },
+    {
+      "id": "T015",
+      "name": "plans the requested 40/60 allocation by value, not by number of shares",
+      "status": "passed"
+    },
+    {
+      "id": "T016",
+      "name": "an already balanced portfolio generates no trades",
+      "status": "passed"
+    },
+    {
+      "id": "T017",
+      "name": "sells an off-target holding and buys an unheld target",
+      "status": "passed"
+    },
+    {
+      "id": "T018",
+      "name": "supports fractional holdings and decimal prices without binary-float dust",
+      "status": "passed"
+    },
+    {
+      "id": "T019",
+      "name": "accepts decimal percentages that total exactly 100",
+      "status": "passed"
+    },
+    {
+      "id": "T020",
+      "name": "zero capital needs no trades, including an empty holdings collection",
+      "status": "passed"
+    },
+    {
+      "id": "T021",
+      "name": "zero-percent target liquidates its holding",
+      "status": "passed"
+    },
+    {
+      "id": "T022",
+      "name": "snapshots inputs and is deterministic without executing trades",
+      "status": "passed"
+    },
+    {
+      "id": "T023",
+      "name": "normalizes symbols and treats equivalent quote strings as the same price",
+      "status": "passed"
+    },
+    {
+      "id": "T024",
+      "name": "rejects invalid price \"0\"",
+      "status": "passed"
+    },
+    {
+      "id": "T025",
+      "name": "rejects invalid price \"-1\"",
+      "status": "passed"
+    },
+    {
+      "id": "T026",
+      "name": "rejects invalid price \"NaN\"",
+      "status": "passed"
+    },
+    {
+      "id": "T027",
+      "name": "rejects invalid price \"Infinity\"",
+      "status": "passed"
+    },
+    {
+      "id": "T028",
+      "name": "rejects invalid price \"1e3\"",
+      "status": "passed"
+    },
+    {
+      "id": "T029",
+      "name": "rejects invalid price \"01\"",
+      "status": "passed"
+    },
+    {
+      "id": "T030",
+      "name": "rejects invalid price \"\"",
+      "status": "passed"
+    },
+    {
+      "id": "T031",
+      "name": "rejects invalid price \" 10\"",
+      "status": "passed"
+    },
+    {
+      "id": "T032",
+      "name": "rejects invalid price \"1.000000001\"",
+      "status": "passed"
+    },
+    {
+      "id": "T033",
+      "name": "rejects invalid price \"1000000000000\"",
+      "status": "passed"
+    },
+    {
+      "id": "T034",
+      "name": "rejects invalid holdings \"-1\"",
+      "status": "passed"
+    },
+    {
+      "id": "T035",
+      "name": "rejects invalid holdings \"NaN\"",
+      "status": "passed"
+    },
+    {
+      "id": "T036",
+      "name": "rejects invalid holdings \"Infinity\"",
+      "status": "passed"
+    },
+    {
+      "id": "T037",
+      "name": "rejects invalid holdings \"1e3\"",
+      "status": "passed"
+    },
+    {
+      "id": "T038",
+      "name": "rejects invalid holdings \"1.000000001\"",
+      "status": "passed"
+    },
+    {
+      "id": "T039",
+      "name": "rejects invalid allocation \"-1\"",
+      "status": "passed"
+    },
+    {
+      "id": "T040",
+      "name": "rejects invalid allocation \"101\"",
+      "status": "passed"
+    },
+    {
+      "id": "T041",
+      "name": "rejects invalid allocation \"NaN\"",
+      "status": "passed"
+    },
+    {
+      "id": "T042",
+      "name": "rejects invalid allocation \"Infinity\"",
+      "status": "passed"
+    },
+    {
+      "id": "T043",
+      "name": "rejects invalid allocation \"1e2\"",
+      "status": "passed"
+    },
+    {
+      "id": "T044",
+      "name": "rejects invalid allocation \"0.000000001\"",
+      "status": "passed"
+    },
+    {
+      "id": "T045",
+      "name": "rejects invalid symbols and runtime number inputs",
+      "status": "passed"
+    },
+    {
+      "id": "T046",
+      "name": "rejects duplicate holdings, duplicate targets and conflicting quotes",
+      "status": "passed"
+    },
+    {
+      "id": "T047",
+      "name": "rejects missing or incomplete targets rather than inventing cash weights",
+      "status": "passed"
+    },
+    {
+      "id": "T048",
+      "name": "preserves value and targets over 100 deterministic portfolio scenarios",
+      "status": "passed"
+    },
+    {
+      "id": "T049",
+      "name": "keeps its decimal context independent of a caller's global settings",
+      "status": "passed"
+    },
+    {
+      "id": "T050",
+      "name": "preserves exact finite-decimal targets at the input magnitude bounds",
+      "status": "passed"
+    },
+    {
+      "id": "T051",
+      "name": "updated quote snapshot: balanced",
+      "status": "passed"
+    },
+    {
+      "id": "T052",
+      "name": "updated quote snapshot: meta-rally",
+      "status": "passed"
+    },
+    {
+      "id": "T053",
+      "name": "updated quote snapshot: meta-crash",
+      "status": "passed"
+    },
+    {
+      "id": "T054",
+      "name": "updated quote snapshot: opposite-shocks",
+      "status": "passed"
+    },
+    {
+      "id": "T055",
+      "name": "updated quote snapshot: uniform-rally",
+      "status": "passed"
+    },
+    {
+      "id": "T056",
+      "name": "updated quote snapshot: reversed-shocks",
+      "status": "passed"
+    },
+    {
+      "id": "T057",
+      "name": "updated quote snapshot: near-zero",
+      "status": "passed"
+    },
+    {
+      "id": "T058",
+      "name": "currentPrice receives and replaces the last available quote",
+      "status": "passed"
+    },
+    {
+      "id": "T059",
+      "name": "invalid price updates leave the previous valid quote untouched",
+      "status": "passed"
+    },
+    {
+      "id": "T060",
+      "name": "a portfolio cannot use a stock with no available price",
+      "status": "passed"
+    },
+    {
+      "id": "T061",
+      "name": "the same portfolio reacts to a rally, a crash and a recovery without executing trades",
+      "status": "passed"
+    },
+    {
+      "id": "T062",
+      "name": "later conflicting quotes fail instead of using a stale duplicate symbol",
+      "status": "passed"
+    },
+    {
+      "id": "T063",
+      "name": "200 deterministic repricings agree with an independent BigInt oracle",
+      "status": "passed"
+    },
+    {
+      "id": "T064",
+      "name": "an unheld target uses its refreshed price to estimate the buy quantity",
+      "status": "passed"
+    },
+    {
+      "id": "T065",
+      "name": "removal cannot save before choosing redistribution",
+      "status": "passed"
+    },
+    {
+      "id": "T066",
+      "name": "proportional redistribution preserves all capital and sells the removed target",
+      "status": "passed"
+    },
+    {
+      "id": "T067",
+      "name": "custom redistribution accepts explicit remaining weights",
+      "status": "passed"
+    },
+    {
+      "id": "T068",
+      "name": "save requires explicit confirmation even after valid redistribution",
+      "status": "passed"
+    },
+    {
+      "id": "T069",
+      "name": "cancellation discards a resolved draft and prevents later saves",
+      "status": "passed"
+    },
+    {
+      "id": "T070",
+      "name": "invalid custom weights block saving and preserve active allocation",
+      "status": "passed"
+    },
+    {
+      "id": "T071",
+      "name": "invalid correction invalidates an earlier resolved proposal",
+      "status": "passed"
+    },
+    {
+      "id": "T072",
+      "name": "multiple removals combine released percentages",
+      "status": "passed"
+    },
+    {
+      "id": "T073",
+      "name": "removing a zero-weight target still requires an explicit policy",
+      "status": "passed"
+    },
+    {
+      "id": "T074",
+      "name": "removing all targets or unknown/repeated selections is rejected",
+      "status": "passed"
+    },
+    {
+      "id": "T075",
+      "name": "zero remaining weights require a custom distribution",
+      "status": "passed"
+    },
+    {
+      "id": "T076",
+      "name": "stale drafts cannot overwrite a newer configuration",
+      "status": "passed"
+    },
+    {
+      "id": "T077",
+      "name": "sequential removals use the current redistributed percentages",
+      "status": "passed"
+    },
+    {
+      "id": "T078",
+      "name": "a single remaining target gets 100 percent",
+      "status": "passed"
+    },
+    {
+      "id": "T079",
+      "name": "interactive removal asks before removing, redistributing and saving",
+      "status": "passed"
+    },
+    {
+      "id": "T080",
+      "name": "interactive cancellation before removal leaves everything unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "T081",
+      "name": "interactive cancellation after redistribution leaves everything unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "T082",
+      "name": "interactive invalid weights prompt correction before saving",
+      "status": "passed"
+    },
+    {
+      "id": "T083",
+      "name": "failed persistence restores the previous configuration",
+      "status": "passed"
+    },
+    {
+      "id": "T084",
+      "name": "persistence receives remaining targets and all still-owned positions",
+      "status": "passed"
+    },
+    {
+      "id": "T085",
+      "name": "web preview uses real core without changing active state or files",
+      "status": "passed"
+    },
+    {
+      "id": "T086",
+      "name": "web save creates a real JSON and restores the same state after restart",
+      "status": "passed"
+    },
+    {
+      "id": "T087",
+      "name": "invalid or unconfirmed saves never write a JSON",
+      "status": "passed"
+    },
+    {
+      "id": "T088",
+      "name": "stale browser revisions cannot overwrite a successful save",
+      "status": "passed"
+    },
+    {
+      "id": "T089",
+      "name": "failed JSON write does not change active state",
+      "status": "passed"
+    },
+    {
+      "id": "T090",
+      "name": "latest preview ignores out-of-order responses",
+      "status": "passed"
+    },
+    {
+      "id": "T091",
+      "name": "cancelling a preview suppresses its late result and error",
+      "status": "passed"
+    },
+    {
+      "id": "T092",
+      "name": "invalid latest preview is reported instead of reusing an older valid state",
+      "status": "passed"
+    },
+    {
+      "id": "T093",
+      "name": "HTTP workflow validates, previews, saves and reloads actual JSON",
+      "status": "passed"
+    },
+    {
+      "id": "T094",
+      "name": "market has ten distinct positive mock quotes",
+      "status": "passed"
+    },
+    {
+      "id": "T095",
+      "name": "manual quote edits support price and signed percentage",
+      "status": "passed"
+    },
+    {
+      "id": "T096",
+      "name": "invalid quote edits are rejected",
+      "status": "passed"
+    },
+    {
+      "id": "T097",
+      "name": "market simulation produces both rises and falls without mutating source",
+      "status": "passed"
+    },
+    {
+      "id": "T098",
+      "name": "automatic simulation fires at ten minutes, not before",
+      "status": "passed"
+    },
+    {
+      "id": "T099",
+      "name": "manual simulation resets the next ten-minute deadline",
+      "status": "passed"
+    },
+    {
+      "id": "T100",
+      "name": "create portfolio persists name, funds and initial simulated positions",
+      "status": "passed"
+    },
+    {
+      "id": "T101",
+      "name": "blank names and funds generate defaults for review",
+      "status": "passed"
+    },
+    {
+      "id": "T102",
+      "name": "previewed random defaults can be kept stable when saving",
+      "status": "passed"
+    },
+    {
+      "id": "T103",
+      "name": "blank fields default independently and explicit zero funds are rejected",
+      "status": "passed"
+    },
+    {
+      "id": "T104",
+      "name": "fractional share rounding retains residual cash and all funding",
+      "status": "passed"
+    },
+    {
+      "id": "T105",
+      "name": "core includes cash in total and planned purchases",
+      "status": "passed"
+    },
+    {
+      "id": "T106",
+      "name": "new allocations reject incomplete, excessive, duplicate or unknown targets without writing",
+      "status": "passed"
+    },
+    {
+      "id": "T107",
+      "name": "a shared market quote revalues every exposed portfolio, preserving shares",
+      "status": "passed"
+    },
+    {
+      "id": "T108",
+      "name": "multiple portfolios and market changes survive process restart",
+      "status": "passed"
+    },
+    {
+      "id": "T109",
+      "name": "legacy saved configuration is imported without deleting legacy JSON",
+      "status": "passed"
+    },
+    {
+      "id": "T110",
+      "name": "adjusting existing targets preserves shares and portfolio identity",
+      "status": "passed"
+    },
+    {
+      "id": "T111",
+      "name": "removing a target requires an explicit percentage redistribution decision",
+      "status": "passed"
+    },
+    {
+      "id": "T112",
+      "name": "proportional target removal uses the core and totals 100 percent",
+      "status": "passed"
+    },
+    {
+      "id": "T113",
+      "name": "stale proposals after market changes cannot be saved",
+      "status": "passed"
+    },
+    {
+      "id": "T114",
+      "name": "storage failure leaves both portfolios and market unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "T115",
+      "name": "percentage counter distinguishes missing, exact, excess and invalid inputs",
+      "status": "passed"
+    },
+    {
+      "id": "T116",
+      "name": "new HTTP modules create, simulate, adjust prices and reload the workspace",
+      "status": "passed"
+    },
+    {
+      "id": "T117",
+      "name": "cash survives legacy serialization and decoding",
+      "status": "passed"
+    },
+    {
+      "id": "T118",
+      "name": "home total is the sum of current portfolio values rather than initial funding",
+      "status": "passed"
+    },
+    {
+      "id": "T119",
+      "name": "home total preserves exact decimal sums and residual cash",
+      "status": "passed"
+    },
+    {
+      "id": "T120",
+      "name": "initial home serves total, quote cards and portfolios in requested order",
+      "status": "passed"
+    },
+    {
+      "id": "T121",
+      "name": "removed targets remain visible at zero beside retained holdings after JSON reload",
+      "status": "passed"
+    },
+    {
+      "id": "T122",
+      "name": "saved custom targets include symbols not yet held without changing quantities",
+      "status": "passed"
+    },
+    {
+      "id": "T123",
+      "name": "market simulation passes updated quotes through Stock.currentPrice before returning valuations",
+      "status": "passed"
+    },
+    {
+      "id": "T124",
+      "name": "manual HTTP price shocks return revalued portfolios and targets without waiting for polling",
+      "status": "passed"
+    },
+    {
+      "id": "T125",
+      "name": "execution preview shows actual buys, sells and final holdings without writing or mutating",
+      "status": "passed"
+    },
+    {
+      "id": "T126",
+      "name": "confirmed execution persists final holdings, residual cash and receipt and survives restart",
+      "status": "passed"
+    },
+    {
+      "id": "T127",
+      "name": "execution requires explicit confirmation and rejects nonexistent portfolio without writes",
+      "status": "passed"
+    },
+    {
+      "id": "T128",
+      "name": "price changes invalidate a reviewed execution and require a fresh preview",
+      "status": "passed"
+    },
+    {
+      "id": "T129",
+      "name": "allocation edits invalidate execution and the new target is used after reviewing again",
+      "status": "passed"
+    },
+    {
+      "id": "T130",
+      "name": "duplicate execution and already balanced plans never create another JSON",
+      "status": "passed"
+    },
+    {
+      "id": "T131",
+      "name": "failed execution persistence leaves holdings, cash, receipt and revision unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "T132",
+      "name": "fractional execution retains exact rounding cash and becomes a no-op at the same prices",
+      "status": "passed"
+    },
+    {
+      "id": "T133",
+      "name": "execution buys a new target, sells excluded holdings and preserves other portfolios",
+      "status": "passed"
+    },
+    {
+      "id": "T134",
+      "name": "independent fixed-point oracle verifies exact value conservation over 100 execution scenarios",
+      "status": "passed"
+    },
+    {
+      "id": "T135",
+      "name": "HTTP review, rejection, confirmed execution and reload use real JSON and ignore injected fills",
+      "status": "passed"
+    },
+    {
+      "id": "T136",
+      "name": "stress S01: Agregar AMD y quitar NVDA; shocks opuestos",
+      "status": "passed"
+    },
+    {
+      "id": "T137",
+      "name": "stress S02: Quitar AMD adquirido y repartir proporcionalmente",
+      "status": "passed"
+    },
+    {
+      "id": "T138",
+      "name": "stress S03: Agregar NVDA y TSLA con pesos decimales y cotizaciones extremas",
+      "status": "passed"
+    },
+    {
+      "id": "T139",
+      "name": "stress S04: Quitar AAPL y revertir shocks con residuo",
+      "status": "passed"
+    },
+    {
+      "id": "T140",
+      "name": "stock search matches symbols and company names without case or accents",
+      "status": "passed"
+    },
+    {
+      "id": "T141",
+      "name": "stock search excludes selected symbols and allows removed symbols to return",
+      "status": "passed"
+    },
+    {
+      "id": "T142",
+      "name": "stock search handles blank and missing results without mutating catalog or selection",
+      "status": "passed"
+    },
+    {
+      "id": "T143",
+      "name": "stock search places an exact symbol before matches by name",
+      "status": "passed"
+    },
+    {
+      "id": "T144",
+      "name": "stock search debounce waits 250 ms after the last input and applies only the latest query",
+      "status": "passed"
+    },
+    {
+      "id": "T145",
+      "name": "stock search cancellation suppresses pending results when closing or selecting",
+      "status": "passed"
+    },
+    {
+      "id": "T146",
+      "name": "proportional balancing fills a missing percentage using current weights",
+      "status": "passed"
+    },
+    {
+      "id": "T147",
+      "name": "proportional balancing reduces excess including individual weights over 100",
+      "status": "passed"
+    },
+    {
+      "id": "T148",
+      "name": "proportional balancing retains zero weights and handles the smallest decimal weights",
+      "status": "passed"
+    },
+    {
+      "id": "T149",
+      "name": "proportional balancing resolves rounding ties by symbol and totals exactly 100",
+      "status": "passed"
+    },
+    {
+      "id": "T150",
+      "name": "proportional balancing rejects zero totals invalid values empty selections and duplicates",
+      "status": "passed"
+    },
+    {
+      "id": "T151",
+      "name": "proportional balancing leaves input untouched and preserves already complete allocations",
+      "status": "passed"
+    },
+    {
+      "id": "T152",
+      "name": "independent bounds verify 100 normalized weight sets sum exactly 100 with sub-unit rounding error",
+      "status": "passed"
+    },
+    {
+      "id": "T153",
+      "name": "balancing after target removal uses edited weights and waits for explicit confirmed persistence",
+      "status": "passed"
+    }
+  ],
+  "matrix": [
+    {
+      "id": "M01",
+      "tests": [
+        "T001"
+      ]
+    },
+    {
+      "id": "M02",
+      "tests": [
+        "T002"
+      ]
+    },
+    {
+      "id": "M03",
+      "tests": [
+        "T003",
+        "T007"
+      ]
+    },
+    {
+      "id": "M04",
+      "tests": [
+        "T004"
+      ]
+    },
+    {
+      "id": "M05",
+      "tests": [
+        "T005"
+      ]
+    },
+    {
+      "id": "M06",
+      "tests": [
+        "T006"
+      ]
+    },
+    {
+      "id": "M07",
+      "tests": [
+        "T008"
+      ]
+    },
+    {
+      "id": "M08",
+      "tests": [
+        "T009"
+      ]
+    },
+    {
+      "id": "M09",
+      "tests": [
+        "T010"
+      ]
+    },
+    {
+      "id": "M10",
+      "tests": [
+        "T011"
+      ]
+    },
+    {
+      "id": "M11",
+      "tests": [
+        "T012"
+      ]
+    },
+    {
+      "id": "M12",
+      "tests": [
+        "T013"
+      ]
+    },
+    {
+      "id": "M13",
+      "tests": [
+        "T014",
+        "T022"
+      ]
+    },
+    {
+      "id": "M14",
+      "tests": [
+        "T015",
+        "T016"
+      ]
+    },
+    {
+      "id": "M15",
+      "tests": [
+        "T017",
+        "T021",
+        "T064"
+      ]
+    },
+    {
+      "id": "M16",
+      "tests": [
+        "T018",
+        "T019"
+      ]
+    },
+    {
+      "id": "M17",
+      "tests": [
+        "T020"
+      ]
+    },
+    {
+      "id": "M18",
+      "tests": [
+        "T023"
+      ]
+    },
+    {
+      "id": "M19",
+      "tests": [
+        "T024",
+        "T025",
+        "T026",
+        "T027",
+        "T028",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T045"
+      ]
+    },
+    {
+      "id": "M20",
+      "tests": [
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038"
+      ]
+    },
+    {
+      "id": "M21",
+      "tests": [
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T047"
+      ]
+    },
+    {
+      "id": "M22",
+      "tests": [
+        "T046",
+        "T062"
+      ]
+    },
+    {
+      "id": "M23",
+      "tests": [
+        "T048"
+      ]
+    },
+    {
+      "id": "M24",
+      "tests": [
+        "T049",
+        "T050"
+      ]
+    },
+    {
+      "id": "M25",
+      "tests": [
+        "T051"
+      ]
+    },
+    {
+      "id": "M26",
+      "tests": [
+        "T052"
+      ]
+    },
+    {
+      "id": "M27",
+      "tests": [
+        "T053"
+      ]
+    },
+    {
+      "id": "M28",
+      "tests": [
+        "T054",
+        "T056"
+      ]
+    },
+    {
+      "id": "M29",
+      "tests": [
+        "T055"
+      ]
+    },
+    {
+      "id": "M30",
+      "tests": [
+        "T057"
+      ]
+    },
+    {
+      "id": "M31",
+      "tests": [
+        "T058",
+        "T059",
+        "T060"
+      ]
+    },
+    {
+      "id": "M32",
+      "tests": [
+        "T061"
+      ]
+    },
+    {
+      "id": "M33",
+      "tests": [
+        "T063"
+      ]
+    }
+  ]
+}
